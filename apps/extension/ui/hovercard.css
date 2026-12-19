@@ -1,0 +1,149 @@
+/*
+ * Hover cards (ui/hovercard.ts): one component in three sizes, the same on
+ * every extension page and in the picker on other sites.
+ *
+ *   tip   a name and its key, on icons and buttons (in place of the browser's tooltip)
+ *   card  a picture's bigger view, facts, tags and keys
+ *   help  what a thing is, in a sentence or two, and where it is set
+ *
+ * Tokens only. The card opens beside what it explains, never over it.
+ */
+.gk-hc {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: min(300px, calc(100vw - 16px));
+  pointer-events: none;
+  color: var(--gk-ink);
+  font: 14px/1.35 var(--gk-font-prose);
+  animation: gk-hc-in var(--gk-fast) var(--gk-out) both;
+}
+/* Hidden wins over every kind's display (a kind's rule is as specific as this one). */
+.gk-hc[hidden] {
+  display: none !important;
+}
+@keyframes gk-hc-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gk-hc {
+    animation: none;
+  }
+}
+
+/* Tip: one dark line, the key in a cap. Long ones wrap. */
+.gk-hc[data-kind="tip"] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 9px;
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+  white-space: pre-line;
+}
+.gk-hc[data-kind="tip"] .gk-hc-key {
+  flex: none;
+  min-width: 20px;
+  padding: 0 4px;
+  text-align: center;
+  font: 600 12px/18px var(--gk-font-facts);
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+/* Card and help: paper, an edge, the soft shadow. Never takes the pointer: it may sit over the next tile. */
+.gk-hc[data-kind="card"],
+.gk-hc[data-kind="help"] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  box-shadow: var(--gk-soft);
+}
+.gk-hc[data-kind="card"] {
+  width: 240px;
+}
+.gk-hc h3 {
+  margin: 0;
+  font: var(--gk-title-weight) 16px/1.15 var(--gk-font-title);
+  text-transform: var(--gk-title-case);
+  letter-spacing: var(--gk-title-spacing);
+  overflow-wrap: anywhere;
+}
+.gk-hc p {
+  margin: 0;
+  color: var(--gk-say);
+}
+.gk-hc .gk-hc-view {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--gk-paper-2);
+  border: 1px solid var(--gk-line);
+}
+.gk-hc .gk-hc-view img,
+.gk-hc .gk-hc-view video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.gk-hc dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  font: 12px/1.5 var(--gk-font-facts);
+}
+.gk-hc dt {
+  color: var(--gk-ink-3);
+}
+.gk-hc dd {
+  margin: 0;
+  color: var(--gk-ink);
+  overflow-wrap: anywhere;
+}
+.gk-hc .gk-hc-tags {
+  font: 12px/1.5 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+}
+.gk-hc .gk-hc-why {
+  color: var(--gk-ai);
+}
+.gk-hc .gk-hc-keys {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gk-line);
+}
+.gk-hc .gk-hc-keys span:nth-child(even) {
+  text-align: right;
+  font: 12px/1.6 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+}
+.gk-hc button.gk-hc-link,
+.gk-hc a {
+  align-self: flex-start;
+  padding: 0;
+  font: inherit;
+  color: var(--gk-ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* A word that explains itself on hover: a dotted underline. */
+[data-help] {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--gk-ink-3);
+  text-underline-offset: 3px;
+  cursor: help;
+}

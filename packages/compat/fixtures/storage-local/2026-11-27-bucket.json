@@ -1,0 +1,20 @@
+{
+  "gonnakeepthis:remote-storage": {
+    "enabled": true,
+    "preset": "r2",
+    "endpoint": "https://0123456789abcdef.r2.cloudflarestorage.com",
+    "region": "auto",
+    "bucket": "memes",
+    "prefix": "memes/",
+    "pathStyle": true,
+    "accessKeyId": "AKIDFIXTURE",
+    "secretAccessKey": "secret-fixture",
+    "autoSyncMinutes": 15
+  },
+  "aiSettings": {
+    "provider": "cloud",
+    "anthropic": { "apiKey": "sk-ant-fixture", "model": "claude-haiku-4-5" },
+    "openaiCompatible": { "preset": "openrouter", "baseUrl": "https://openrouter.ai/api/v1", "apiKey": "sk-or-fixture", "model": "google/gemini-2.5-flash", "jsonMode": "schema" },
+    "autoEnrich": false
+  }
+}

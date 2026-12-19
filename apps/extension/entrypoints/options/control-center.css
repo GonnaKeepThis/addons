@@ -1,0 +1,380 @@
+/*
+ * The Control Center. Tokens and the row, pill, switch and sheet come from
+ * ui/tokens.css and ui/base.css; nothing here names a typeface or a colour.
+ */
+.cc {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 24px 64px;
+}
+.cc .spacer {
+  flex: 1;
+}
+.cc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+.cc-top a.gk-btn {
+  text-decoration: none;
+}
+.cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0 10px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+}
+.cc-head h1 {
+  margin: 0;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-style: var(--gk-title-style);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.05;
+}
+
+/* Three groups: two columns when there is room, one on a narrow window. */
+.cc-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px 32px;
+  align-items: start;
+}
+.cc-group {
+  margin-top: 18px;
+}
+.cc-group-title {
+  margin: 0 0 6px;
+  font: 600 12px/1.3 var(--gk-font-facts);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gk-ink-3);
+}
+.cc-row .gk-row {
+  min-height: 58px;
+}
+/* One rule between rows, and one under the group. */
+.cc-row:not(:last-child) .gk-row {
+  border-bottom: 0;
+}
+.cc-row .gk-row-line {
+  font-size: 13px;
+}
+/* Every row opens: a chevron at the right edge, after any control. */
+.cc-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cc-open {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px;
+  color: var(--gk-ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.cc-row:hover .cc-open {
+  color: var(--gk-ink);
+}
+/* All in order: a status, not a button; its mark wears the ok token. */
+:root .cc-head span.gk-pill.is-ok {
+  cursor: default;
+}
+:root .cc-head span.gk-pill.is-ok::before {
+  background: var(--gk-ok);
+}
+.cc-row .gk-row-open {
+  width: 100%;
+  padding: 2px 0;
+}
+
+/* Look: three choices in place. */
+.cc-seg {
+  display: inline-flex;
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+}
+.cc-seg button {
+  padding: 4px 9px;
+  font: 700 11px/1.2 var(--gk-font-facts);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gk-ink-2);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cc-seg button + button {
+  border-left: var(--gk-rule) solid var(--gk-control-edge);
+}
+.cc-seg button[aria-checked="true"] {
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+}
+.cc-seg button:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+
+.cc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-top: 34px;
+  padding-top: 12px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+}
+/* One link style in the foot: plain ink, a thin underline; dimmed when there is nothing to do. */
+.cc-foot a,
+.cc-foot .linkish {
+  font: inherit;
+  font-weight: 400;
+  color: var(--gk-ink);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.cc-foot .linkish:disabled {
+  color: var(--gk-ink-3);
+  cursor: default;
+}
+.cc-facts {
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+  color: var(--gk-say);
+}
+
+/* ---- sheets: the sections, without their old card chrome ----------------- */
+.cc .cc-sheet section.card {
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* The sheet's own title names the feature; the section's first heading would repeat it. */
+.cc .cc-sheet > section.card:first-of-type > h2:first-child {
+  display: none;
+}
+.cc .cc-sheet section.card + section.card {
+  padding-top: 18px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+}
+.cc .cc-sheet .field {
+  grid-template-columns: 150px 1fr;
+}
+.cc .cc-sheet p,
+.cc .cc-sheet .lead {
+  font-family: var(--gk-font-prose);
+  font-size: var(--gk-size-prose);
+}
+.cc-needs {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  font: 13px/1.45 var(--gk-font-facts);
+  color: var(--gk-warn);
+  border: var(--gk-rule) solid var(--gk-warn);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.cc-needs p {
+  margin: 0;
+  flex: 1 1 220px;
+  color: var(--gk-warn);
+}
+.cc-back {
+  margin: 0 0 10px;
+}
+.cc-sub {
+  margin: 22px 0 8px;
+  padding-top: 16px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 17px;
+}
+
+/* Lab with the diary parked: Check everything is its first and only part. */
+.cc-sub.cc-sub-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cc-looks {
+  display: grid;
+  gap: 10px;
+}
+.cc-look {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--gk-ink);
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+.cc-look[aria-checked="true"] {
+  box-shadow: inset 0 0 0 2px var(--gk-sel);
+}
+.cc-look:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.cc-look-name {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 17px;
+}
+.cc-look-text {
+  font: var(--gk-size-prose)/1.4 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+.cc-note {
+  margin: 6px 0 0;
+  color: var(--gk-say);
+}
+
+@media (max-width: 560px) {
+  .cc {
+    padding: 14px 16px 48px;
+  }
+  .cc-sheet .field {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lab holds more than one thing: the diary keeps its own heading there. */
+.cc .cc-sheet-lab > section.card:first-of-type > h2:first-child {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 17px;
+}
+
+/* The sections' switches wear the look's ON/OFF box inside the sheets. */
+.cc .cc-sheet .check input[type="checkbox"] {
+  display: inline-grid;
+  place-items: center;
+  width: auto;
+  min-width: 42px;
+  height: 22px;
+  padding: 0 6px;
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+}
+.cc .cc-sheet .check input[type="checkbox"]::after {
+  content: "OFF";
+  position: static;
+  width: auto;
+  height: auto;
+  font: 700 10.5px/1 var(--gk-font-facts);
+  letter-spacing: 0.1em;
+  color: var(--gk-ink-2);
+  background: none;
+  border-radius: 0;
+  transform: none;
+}
+.cc .cc-sheet .check input[type="checkbox"]:checked {
+  background: var(--gk-act);
+  border-color: var(--gk-act);
+}
+.cc .cc-sheet .check input[type="checkbox"]:checked::after {
+  content: "ON";
+  color: var(--gk-on-act);
+  transform: none;
+}
+.cc .cc-sheet .check input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.cc .cc-sheet .field input:focus,
+.cc .cc-sheet .field select:focus {
+  box-shadow: var(--gk-focus-field);
+}
+
+/* Help: Report a problem, under Check everything. */
+.report-intro {
+  margin: 0 0 12px;
+  color: var(--gk-say);
+}
+.report-label {
+  display: block;
+  font: 600 var(--gk-size-prose) / 1.4 var(--gk-font-prose);
+}
+.report-words,
+.report-contact input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 12px;
+  padding: 10px 12px;
+  font: var(--gk-size-prose) / 1.45 var(--gk-font-prose);
+  color: var(--gk-ink);
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+}
+.report-words {
+  min-height: 96px;
+  resize: vertical;
+}
+.report-contact {
+  font-weight: 400;
+}
+.report-words:focus,
+.report-contact input:focus {
+  outline: none;
+  border-color: var(--gk-focus-field);
+}
+.report-in {
+  margin: 2px 0 0;
+  color: var(--gk-say);
+}
+.report-in p {
+  margin: 6px 0 0;
+}
+.report-text {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  font: 12px/1.55 var(--gk-font-facts);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--gk-ink);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+}
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 4px;
+}
+.report-status {
+  color: var(--gk-say);
+}
+.report-status.warn {
+  color: var(--gk-warn);
+}

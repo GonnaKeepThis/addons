@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 6,
+  "id": "fx-made-gif",
+  "contentHash": "693d949d8c3fdc7fd4ace7c340b5f177a9f0c5be7bafee8bc93a7d88b7523d75",
+  "createdAt": "2026-11-28T09:15:00.000Z",
+  "updatedAt": "2026-11-28T09:15:00.000Z",
+  "media": {
+    "mimeType": "image/gif",
+    "byteSize": 43,
+    "width": 1,
+    "height": 1,
+    "durationMs": 800,
+    "animated": true,
+    "stored": "file"
+  },
+  "source": {
+    "site": "reddit",
+    "permalink": "https://www.reddit.com/r/reactiongifs/comments/abc123/when_the_build_passes/kx1/",
+    "originalMediaUrl": "https://i.redd.it/abc123.gif",
+    "author": "someone",
+    "community": "reactiongifs",
+    "nsfw": false
+  },
+  "context": {
+    "postTitle": "When the build passes on the first try",
+    "replies": []
+  },
+  "sightings": [],
+  "user": {
+    "tags": [
+      "cut"
+    ],
+    "favourite": false
+  },
+  "usage": {
+    "count": 0,
+    "recent": []
+  },
+  "made": {
+    "fromId": "fx-reddit-gif",
+    "recipe": {
+      "startMs": 100,
+      "endMs": 900,
+      "fps": 15,
+      "width": 320,
+      "speed": 1,
+      "direction": "boomerang",
+      "plays": 0,
+      "colors": 128,
+      "dither": true,
+      "crop": {
+        "x": 0.1,
+        "y": 0.1,
+        "w": 0.8,
+        "h": 0.8
+      },
+      "captions": [
+        {
+          "text": "SHIP IT",
+          "startMs": 100,
+          "endMs": 900,
+          "position": "bottom",
+          "size": 0.12,
+          "style": "meme"
+        },
+        {
+          "text": "lifted",
+          "position": "top",
+          "y": 0.2,
+          "size": 0.08,
+          "style": "plain"
+        }
+      ],
+      "stickers": [
+        {
+          "emoji": "🔥",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.2,
+          "startMs": 200,
+          "endMs": 600
+        }
+      ],
+      "format": "video"
+    },
+    "madeAt": "2026-11-28T09:15:00.000Z"
+  }
+}

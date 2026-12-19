@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 7,
+  "id": "fx-minimal",
+  "contentHash": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+  "createdAt": "2026-11-27T10:00:00.000Z",
+  "updatedAt": "2026-11-27T10:00:00.000Z",
+  "media": {
+    "mimeType": "image/png",
+    "byteSize": 70,
+    "animated": false,
+    "stored": "file"
+  },
+  "source": {
+    "site": "reddit",
+    "permalink": "https://www.reddit.com/r/pics/comments/min/",
+    "originalMediaUrl": "https://i.redd.it/min.png",
+    "nsfw": false
+  },
+  "context": {
+    "replies": []
+  },
+  "sightings": [],
+  "user": {
+    "tags": [],
+    "favourite": false
+  },
+  "usage": {
+    "count": 0,
+    "recent": []
+  }
+}

@@ -1,0 +1,200 @@
+/* The Sync sheet (SyncSheet.tsx): where it syncs, then three tabs. Tokens only. */
+
+.sync-sheet {
+  display: grid;
+  gap: 4px;
+}
+
+/* The sync line, as the popup and library show it: where it syncs, and how it went. */
+.sync-head {
+  margin: -2px 0 6px;
+}
+.sync-where {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+  margin: 0;
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+  color: var(--gk-say);
+}
+.sync-where b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--gk-ink);
+}
+
+.sync-panel {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.sync-panel:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+
+/* A step inside the Storage tab (Link, a flow of the extras' page): its name, then the flow as it was. */
+.sync-flow-title {
+  margin: 4px 0 2px;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* Sections that live inside the sheet: no card, a rule above, the tab names them. */
+.in-sheet {
+  margin: 0;
+  padding: 0;
+}
+.in-sheet + .in-sheet,
+.in-sheet + .happened,
+.happened + .self-check,
+.sync-panel > .self-check {
+  padding-top: 16px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+}
+/* One heading style inside sheets: the title face, as everywhere else. */
+.sync-panel h3 {
+  margin: 0 0 6px;
+  font-family: var(--gk-font-title);
+  font-size: 17px;
+  font-weight: var(--gk-title-weight);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  line-height: 1.2;
+  color: var(--gk-ink);
+}
+.sync-panel .sync-flow-title {
+  font: inherit;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  font-size: 18px;
+  color: var(--gk-ink);
+}
+.sync-panel .lead {
+  margin: 0 0 12px;
+  font: var(--gk-size-prose)/1.5 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+.sync-panel .sheet-lead {
+  font-family: var(--gk-font-prose);
+  font-size: var(--gk-size-prose);
+}
+
+/* Plain buttons inside moved sections wear the shared button. */
+.in-sheet button:not(.link):not(.linkish):not(.gk-btn):not(.box):not(.removed-tile):not(.gk-menu-btn):not([role="menuitem"]) {
+  min-height: 32px;
+  padding: 5px 12px;
+  font: 600 13px/1.2 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+
+/* Sync off: Devices says what will be there, and how to get it. */
+.sync-empty p {
+  margin: 0 0 12px;
+  font: var(--gk-size-prose)/1.5 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+
+/* Held-back deletes: the library banner's choice, at home in History. */
+.held-back {
+  padding: 14px;
+  border: var(--gk-rule) solid var(--gk-warn);
+}
+.held-back h3 {
+  font: 600 var(--gk-size-prose)/1.35 var(--gk-font-prose);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gk-warn);
+}
+.held-back > p {
+  margin: 0 0 12px;
+}
+.held-back .held-choices {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.held-back .held-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: var(--gk-rule) solid var(--gk-ink-3);
+  cursor: pointer;
+}
+.held-back .held-choice.on {
+  border-color: var(--gk-sel);
+}
+.held-back .held-choice small {
+  display: block;
+  color: var(--gk-say);
+}
+.held-back .held-choice input {
+  margin-top: 4px;
+}
+
+/* The library that came back is older: the held-back card's shape, with its numbers as facts. */
+.sync-panel .older-library p.older-facts {
+  margin: 0 0 10px;
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+  color: var(--gk-ink);
+}
+.older-library .sheet-actions {
+  margin: 12px 0 10px;
+}
+
+/* Status lines in the sheet are facts, not banners: plain unless something needs you. */
+.sync-panel .status.status {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: none;
+  font: var(--gk-size-facts)/1.5 var(--gk-font-facts);
+  color: var(--gk-say);
+}
+.sync-panel .status.status.error {
+  padding: 8px 12px;
+  border: var(--gk-rule) solid var(--gk-warn);
+  color: var(--gk-ink);
+}
+
+/* Device monogram: a letter in ink, the facts face. */
+.devices-tab .devices .dev .ic {
+  font: 700 16px/1 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: 0;
+}
+
+/* A page in the sheet ends the same way: the leaves box, then one exit button bottom left. */
+.sync-panel .sheet-actions.exit {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+.sync-panel .sync-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 4px;
+}
+.sync-panel .sync-fact .status {
+  flex: 1;
+  min-width: 0;
+}

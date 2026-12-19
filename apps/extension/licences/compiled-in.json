@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Tesseract OCR English model from tessdata_best",
+    "licence": "Apache-2.0",
+    "homepage": "https://github.com/tesseract-ocr/tessdata_best",
+    "file": "tessdata_best-apache-2.0.txt",
+    "note": "ocr/eng.traineddata.gz, shipped through @tesseract.js-data/eng."
+  },
+  {
+    "name": "Leptonica",
+    "licence": "BSD-2-Clause",
+    "homepage": "https://github.com/DanBloomberg/leptonica",
+    "file": "leptonica.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "libjpeg from the Independent JPEG Group",
+    "licence": "IJG",
+    "homepage": "https://www.ijg.org",
+    "file": "libjpeg-ijg.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js. This software is based in part on the work of the Independent JPEG Group."
+  },
+  {
+    "name": "GIFLIB",
+    "licence": "MIT",
+    "homepage": "https://giflib.sourceforge.net",
+    "file": "giflib.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "libpng",
+    "licence": "libpng-2.0",
+    "homepage": "http://www.libpng.org/pub/png/libpng.html",
+    "file": "libpng.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "LibTIFF",
+    "licence": "libtiff",
+    "homepage": "https://libtiff.gitlab.io/libtiff/",
+    "file": "libtiff.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "libwebp",
+    "licence": "BSD-3-Clause",
+    "homepage": "https://chromium.googlesource.com/webm/libwebp",
+    "file": "libwebp.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "zlib",
+    "licence": "Zlib",
+    "homepage": "https://zlib.net",
+    "file": "zlib.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  },
+  {
+    "name": "OpenLibm",
+    "licence": "MIT AND BSD-2-Clause AND ISC",
+    "homepage": "https://github.com/JuliaMath/openlibm",
+    "file": "openlibm.txt",
+    "note": "Compiled into ocr/tesseract-core-simd-lstm.wasm.js."
+  }
+]

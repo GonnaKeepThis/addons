@@ -1,0 +1,46 @@
+{
+  "gonnakeepthis:reports": [
+    {
+      "id": "rep-fixture-2",
+      "key": "key-fixture-2-0123456789abcdefghij",
+      "base": "https://service.example",
+      "sentAt": "2026-12-09T08:00:00.000Z",
+      "words": "Shortcut does nothing in Firefox text boxes",
+      "status": "waiting",
+      "messages": [],
+      "read": 0
+    },
+    {
+      "id": "rep-fixture-1",
+      "key": "key-fixture-1-0123456789abcdefghij",
+      "base": "https://service.example",
+      "sentAt": "2026-12-08T19:54:00.000Z",
+      "words": "Sending a GIF on WhatsApp does nothing.\nThe picker closes and the reply box stays empty.",
+      "status": "answered",
+      "messages": [{ "from": "us", "at": "2026-12-09T08:12:00.000Z", "text": "Fixed in 0.3.2. Does sending work now?" }],
+      "read": 0,
+      "checkedAt": "2026-12-09T09:00:00.000Z"
+    }
+  ],
+  "gonnakeepthis:notices": {
+    "at": "2026-12-09T12:40:00.000Z",
+    "list": [
+      {
+        "id": "notice-fixture-1",
+        "kind": "incident",
+        "parts": ["sync"],
+        "short": "slow on our side",
+        "title": "Sync is slow on our side",
+        "body": "Uploads are failing for some people. Your library is safe on this device.",
+        "needsYou": false,
+        "state": "live",
+        "startsAt": "2026-12-09T12:05:00.000Z",
+        "endsAt": null,
+        "fixedAt": null,
+        "updatedAt": "2026-12-09T12:40:00.000Z",
+        "updates": [{ "at": "2026-12-09T12:40:00.000Z", "state": "found", "text": "Found it. Rolling it back." }]
+      }
+    ]
+  },
+  "gonnakeepthis:notices-seen": { "notice-fixture-1": { "live": true, "at": "2026-12-09T12:10:00.000Z" } }
+}

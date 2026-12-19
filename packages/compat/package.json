@@ -1,0 +1,26 @@
+{
+  "name": "@gonnakeepthis/compat",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Saved libraries from every version, and the test that the current build opens them all.",
+  "exports": {
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "fixtures": "tsx src/make-fixtures.ts"
+  },
+  "dependencies": {
+    "@gonnakeepthis/ai": "workspace:*",
+    "@gonnakeepthis/core": "workspace:*",
+    "@gonnakeepthis/library": "workspace:*",
+    "@gonnakeepthis/storage-local": "workspace:*",
+    "@gonnakeepthis/sync": "workspace:*",
+    "fflate": "^0.8.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8"
+  }
+}

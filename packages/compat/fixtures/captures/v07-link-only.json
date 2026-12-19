@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 7,
+  "id": "fx-link-only",
+  "contentHash": "210f8586aa6e4f6810269d0bb466f307a5ca800ea54b342d861ecdbc67fc147b",
+  "createdAt": "2026-11-27T10:00:00.000Z",
+  "updatedAt": "2026-11-27T12:30:00.000Z",
+  "media": {
+    "mimeType": "video/mp4",
+    "byteSize": 32,
+    "width": 640,
+    "height": 360,
+    "durationMs": 4000,
+    "animated": true,
+    "stored": "link",
+    "sourceGoneAt": "2026-11-28T09:15:00.000Z"
+  },
+  "source": {
+    "site": "web",
+    "permalink": "https://example.com/post/1",
+    "originalMediaUrl": "https://example.com/media/1.mp4",
+    "community": "example.com",
+    "nsfw": true
+  },
+  "context": {
+    "mediaText": "a clip",
+    "replies": []
+  },
+  "sightings": [],
+  "user": {
+    "tags": [
+      "clip"
+    ],
+    "favourite": false
+  },
+  "usage": {
+    "count": 0,
+    "recent": []
+  }
+}

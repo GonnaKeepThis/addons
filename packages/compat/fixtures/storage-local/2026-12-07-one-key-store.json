@@ -1,0 +1,12 @@
+{
+  "aiSettings": {
+    "provider": "anthropic",
+    "anthropic": { "model": "claude-haiku-4-5", "apiKey": "sk-ant-fixture" },
+    "openaiCompatible": { "preset": "openrouter", "baseUrl": "https://openrouter.ai/api/v1", "model": "google/gemini-2.5-flash", "jsonMode": "schema", "apiKey": "sk-or-fixture" },
+    "gemini": { "model": "gemini-flash-latest" },
+    "autoEnrich": false,
+    "keys": { "anthropic": "sk-ant-fixture", "openai": "sk-or-fixture", "gemini": "AQ.gemini-fixture", "fal": "" },
+    "pictures": { "prefer": "gemini" }
+  },
+  "aiEditSettings": { "gemini": { "apiKey": "AQ.gemini-fixture" }, "fal": { "apiKey": "" }, "prefer": "gemini" }
+}

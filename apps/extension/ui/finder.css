@@ -1,0 +1,526 @@
+/*
+ * The popup and sidebar (ui/Finder.tsx), in both looks. Same tiles and
+ * selection mark as the in-page picker: square, no rotation, the selected one
+ * carries an offset shadow in the selection colour. Pictures keep their real
+ * colours; labels drawn over them sit on an opaque ground.
+ */
+/* The finder scrolls its own grid: the page keeps no room for a scrollbar of its own (base.css does, for
+   dialogs), which left an empty strip down the sidebar and pushed the popup's 400px past its window. */
+html:has(.finder) {
+  scrollbar-gutter: auto;
+}
+.finder {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--gk-ink);
+  background: var(--gk-paper);
+}
+.finder.popup {
+  width: 400px;
+  height: 540px;
+}
+.finder.sidebar {
+  min-height: 100vh;
+  height: 100vh;
+}
+.finder-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.finder-head .gk-logo img {
+  width: 26px;
+  height: 26px;
+}
+.finder-head .gk-wordmark {
+  font-size: 15px;
+}
+.finder-count {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  white-space: nowrap;
+}
+.finder .spacer {
+  flex: 1;
+}
+.finder-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 6px 0 10px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+}
+.finder-search:focus-within {
+  box-shadow: var(--gk-focus-field);
+}
+.finder-search .gk-ico {
+  color: var(--gk-ink-3);
+}
+.finder-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font-family: var(--gk-font-prose);
+  font-size: 15px;
+  color: var(--gk-ink);
+}
+.finder-search input::placeholder {
+  color: var(--gk-ink-3);
+}
+.finder-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.finder-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin: 0;
+  padding: 2px 6px 8px 2px;
+  list-style: none;
+}
+/* Square tiles from padding, not aspect-ratio: Firefox let rows of
+   aspect-ratio tiles (overflow hidden) shrink to fit the scroller, so they
+   overlapped as thin strips. */
+.finder-grid .tile {
+  position: relative;
+  height: 0;
+  padding-top: 100%;
+  border: var(--gk-rule) solid var(--gk-line);
+  border-radius: var(--gk-r-sm);
+  overflow: hidden;
+  background: var(--gk-paper-2);
+  cursor: pointer;
+  transition:
+    transform var(--gk-fast) var(--gk-out),
+    box-shadow var(--gk-fast) var(--gk-out);
+}
+.finder-grid .tile:hover {
+  border-color: var(--gk-edge);
+}
+/* The selection mark: an offset shadow, never a rotation. */
+.finder-grid .tile.on {
+  border-color: var(--gk-sel);
+  outline: 2px solid var(--gk-sel);
+  outline-offset: -1px;
+  z-index: 1;
+  box-shadow: 3px 3px 0 var(--gk-sel);
+  transform: translate(-1px, -1px);
+}
+/* Whole lines only, ending with an ellipsis: two fit the popup's tiles, three the sidebar's wider ones. */
+.finder-grid .tile .label {
+  position: absolute;
+  /* Clear of the corner badges, and of the buttons that take their place on the tile being looked at. */
+  inset: 32px 8px auto;
+  overflow: hidden;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 12px;
+  font-weight: 700;
+  word-break: break-word;
+}
+.finder-grid .tile img,
+.finder-grid .tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Flush in the top corner, never at the bottom, where reaction GIFs carry their subtitles.
+   It gives way to the corner actions on the tile being looked at, which moves anyway. */
+.finder-grid .badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 1px 4px;
+  font: 600 12px/1.15 var(--gk-font-facts);
+  letter-spacing: 0.04em;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: 0 solid var(--gk-edge);
+  border-width: 0 0 1px 1px;
+  transition: opacity var(--gk-fast);
+}
+.finder-grid .tile:hover .badge,
+.finder-grid .tile.on .badge {
+  opacity: 0;
+}
+.finder-grid .badge.version {
+  right: auto;
+  left: 0;
+  border-width: 0 1px 1px 0;
+}
+.finder-grid .tile:hover .badge.version,
+.finder-grid .tile.on .badge.version {
+  opacity: 1;
+}
+.finder-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  font-size: 15px;
+}
+.finder-start {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.finder-empty b {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 18px;
+}
+.finder-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 24px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gk-line);
+  font-family: var(--gk-font-prose);
+  font-size: 14px;
+}
+.finder-foot > :first-child {
+  /* Room for the picture's name: the sync line wraps below before the name shrinks to a letter. */
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.finder-keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  white-space: nowrap;
+}
+.finder-keys .pair {
+  white-space: nowrap;
+  font-weight: 600;
+}
+/* Held ⇧ / ⌥ / ⌘: what they do, marked as the thing to press. */
+.finder-keys .pair.held {
+  padding: 2px 8px;
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+}
+.finder-keys .pair.held .gk-kbd {
+  color: inherit;
+  border-color: currentColor;
+}
+.finder-say {
+  font-size: 13px;
+  color: var(--gk-ink-2);
+}
+.finder-facts {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  color: var(--gk-ink-3);
+}
+.finder-keys .gk-kbd {
+  font-size: 12px;
+}
+.finder-note.ok .gk-ico {
+  color: var(--gk-on-act);
+  background: var(--gk-ink);
+}
+.finder-note.error {
+  color: var(--gk-warn);
+  white-space: normal;
+}
+.finder-note.info {
+  white-space: normal;
+}
+.finder-status {
+  display: flex;
+  gap: 12px;
+}
+.finder-status .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: var(--gk-r-dot);
+  border: 1px solid var(--gk-edge);
+  vertical-align: 0;
+}
+.finder-status .dot.on {
+  background: var(--gk-ok);
+}
+/* Waiting on something: the needs-you colour. */
+.finder-status .dot.warn {
+  background: var(--gk-warn);
+  border-color: var(--gk-warn);
+}
+
+/* Order and filters: a small button in the search box, chips under it. */
+.finder-search .finder-sort {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font: 600 12px/1.3 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: var(--gk-paper);
+  border: 1px solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+.finder-search .gk-menu {
+  min-width: 220px;
+}
+.finder-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-ink);
+}
+.finder-chips {
+  display: flex;
+  gap: 6px;
+  margin: 0 -12px;
+  padding: 2px 12px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 24px), transparent);
+}
+.finder-chips::-webkit-scrollbar {
+  display: none;
+}
+.finder-chips .gk-chip {
+  flex: none;
+  padding: 2px 9px;
+}
+.finder-chips svg {
+  width: 12px;
+  height: 12px;
+}
+.finder-grid .finder-sec {
+  grid-column: 1 / -1;
+  margin: 8px 0 -2px;
+  /* Overflow hidden lets a height-limited grid squeeze the row to nothing (the popup); keep a line. */
+  min-height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  letter-spacing: var(--gk-title-spacing);
+  font-size: 14px;
+  color: var(--gk-ink);
+}
+.finder-grid .finder-sec:first-child {
+  margin-top: 0;
+}
+.finder-grid .finder-more {
+  grid-column: 1 / -1;
+  height: 1px;
+}
+
+/* A line about the open tab above the finder (ui/ReadsHere.tsx, ThreadHere.tsx, VideoHere.tsx). */
+.follow-here {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 10px 0;
+  padding: 10px 10px 10px 12px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.follow-here > svg { flex: none; width: 18px; height: 18px; }
+.follow-here > span { flex: 1; }
+.follow-here .gk-btn { flex: none; }
+.follow-here .gk-btn svg { width: 12px; height: 12px; }
+/* A tile's corner actions: top right, where the type badge gives way to them,
+   over the playing preview, which stays underneath. Shown on hover or
+   when the tile is the selected one; an opaque ground over any picture. */
+.finder-grid .tile-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity var(--gk-fast);
+  pointer-events: none;
+}
+.finder-grid .tile:hover .tile-actions,
+.finder-grid .tile.on .tile-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+.finder-grid .tile-actions button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: 1px solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+.finder-grid .tile-actions button:hover {
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+}
+.finder-grid .tile-actions svg {
+  width: 12px;
+  height: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder-grid .tile,
+  .finder-grid .tile-actions { transition: none; }
+}
+.finder-foot .gk-syncline {
+  margin-left: auto;
+}
+
+/* The grid, or the Peek in its place (⌘I). */
+.finder-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.finder-around {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.finder-peek {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 2px;
+  background: var(--gk-paper);
+  scrollbar-width: thin;
+}
+/* The card's parts sit straight in the Peek, so the doors can come right after the picture and its name. */
+.finder-peek .finder-peek-card {
+  display: contents;
+  /* A hover card lets the pointer through; the Peek is opened on purpose, so its video's controls take clicks. */
+  pointer-events: auto;
+}
+.finder-peek .gk-hc-view {
+  order: 1;
+  height: 140px;
+  flex: none;
+}
+.finder-peek h3 {
+  order: 2;
+}
+.finder-peek .finder-doors {
+  order: 3;
+}
+.finder-peek .finder-peek-card > :not(.gk-hc-view, h3) {
+  order: 4;
+}
+.finder-peek .finder-peek-back {
+  order: 5;
+}
+.finder-doors h4 {
+  margin: 0 0 6px;
+  font: 400 12px/1.4 var(--gk-font-facts);
+  color: var(--gk-ink-3);
+}
+.finder-doors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.finder-doors .door {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  font: 14px/1.2 var(--gk-font-prose);
+  color: var(--gk-ink);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--gk-line);
+  border-radius: var(--gk-r);
+}
+.finder-doors .door:hover {
+  border-color: var(--gk-control-edge);
+}
+.finder-doors .door:focus-visible {
+  outline: 2px solid var(--gk-focus);
+  outline-offset: 1px;
+}
+.finder-doors .door .n {
+  font: 12px var(--gk-font-facts);
+  color: var(--gk-ink-3);
+}
+.finder-doors .door.all {
+  border-style: dashed;
+}
+.finder-peek-back {
+  margin: 0;
+  font-size: 13px;
+}
+/* The Peek scrolls as one: nothing in it is squeezed to make room. */
+.finder-peek > * {
+  flex: none;
+}
+/* The footer and its ⋯ already say the keys here: the doors get the room. */
+.finder-peek .gk-hc-keys {
+  display: none;
+}
+
+/* On a page with a playing video: keep its frame or cut from it (ui/VideoHere.tsx). */
+.video-here { flex-wrap: wrap; }
+.video-here > span:not(.video-here-acts) { flex: 1 1 200px; }
+.video-here-acts { display: flex; gap: 6px; width: 100%; justify-content: flex-end; }
+.finder.sidebar .finder-grid .tile .label {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

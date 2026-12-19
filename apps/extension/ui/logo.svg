@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A winking sticker with a peeled corner: "gonna keep this" -->
+  <path d="M40 12h50a28 28 0 0 1 28 28v48l-30 30H40a28 28 0 0 1-28-28V40a28 28 0 0 1 28-28z" fill="#17131f"/>
+  <path d="M34 6h52a28 28 0 0 1 28 28v50l-30 30H34A28 28 0 0 1 6 86V34A28 28 0 0 1 34 6z" fill="#ff3d8b" stroke="#17131f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M114 84 92 86q-6 1-6 7l-2 21z" fill="#fbf6ee" stroke="#17131f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M33 48q9-10 18 0" fill="none" stroke="#17131f" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="80" cy="45" rx="7" ry="10" fill="#17131f"/>
+  <path d="M32 64h56a28 28 0 0 1-56 0z" fill="#17131f"/>
+  <path d="M46 82a14 9 0 0 1 28 0 28 28 0 0 1-28 0z" fill="#c5f82a"/>
+</svg>

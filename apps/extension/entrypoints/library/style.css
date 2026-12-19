@@ -1,0 +1,2293 @@
+/*
+ * Library page, in both looks. Tokens and shared components come from
+ * ui/base.css: this file names no colour, font family or radius of its own.
+ *
+ * Day (The Archive): each picture is a catalogue card, a paper mat inside a
+ * 1px rule. Night (Xerox): photocopies
+ * taped to a black wall, a degree off straight. The tile under the pointer or
+ * keyboard lifts with a small tilt; pictures always keep their real colours.
+ */
+
+/* ---- header: one row ----------------------------------------------------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 24px;
+  background: var(--gk-paper);
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.search {
+  flex: 1 1 0;
+  min-width: 200px;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  height: 38px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+}
+.search:focus-within {
+  box-shadow: var(--gk-focus-field);
+}
+.search > .gk-ico {
+  width: 16px;
+  height: 16px;
+  color: var(--gk-ink-3);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  font-family: var(--gk-font-facts);
+  font-size: 14px;
+}
+.search input:focus-visible {
+  box-shadow: none;
+}
+.search input::placeholder {
+  color: var(--gk-ink-3);
+}
+.search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.filters,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filters {
+  flex-wrap: wrap;
+}
+/* The header keeps one row on a laptop screen in both looks: the search box
+   gives way first, then the sync line shortens its name. */
+.bar .tools {
+  min-width: 0;
+}
+/* The search takes the room first (up to its widest); the spacer only fills what is left, so the
+   placeholder isn't cut to "Search the v" while empty space sits beside it. */
+.bar > .spacer {
+  flex: 0 1 auto;
+}
+.bar > .tools {
+  margin-left: auto;
+}
+@media (min-width: 1200px) {
+  .bar > .search {
+    min-width: 300px;
+  }
+}
+/* Below 1280 px the header keeps the signs and drops the words: the sync line becomes its dot
+   (its words on hover), First steps its ring and count. The search keeps the room. */
+@media (max-width: 1279px) {
+  .bar .gk-syncline :is(b, .what),
+  .bar .setup-ring .words {
+    display: none;
+  }
+}
+.bar .tools > * {
+  flex: none;
+}
+.bar .tools > .gk-syncline {
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .bar {
+    flex-wrap: nowrap;
+  }
+}
+.filters[hidden] {
+  display: none;
+}
+.format-chips {
+  display: flex;
+  gap: 4px;
+}
+.gk-chip.fav .gk-ico {
+  width: 14px;
+  height: 14px;
+}
+.spacer {
+  flex: 1;
+}
+
+.shelves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 24px 0;
+}
+.shelves a.gk-chip { text-decoration: none; color: inherit; }
+.shelves a.gk-chip.on { color: var(--gk-paper); }
+.shelves .gk-chip.shared::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-radius: var(--gk-r-dot);
+  background: currentColor;
+}
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 24px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* "+320 more" stays in sight at the right edge, over a fade of the chips
+   behind it, so the row says it goes on. */
+.tags:not(.open) .gk-chip.more {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: var(--gk-paper);
+  /* A fade over the chips to its left, and a cover over the row's right padding. */
+  box-shadow: -36px 0 20px -4px var(--gk-paper), 24px 0 0 0 var(--gk-paper);
+}
+.tags .gk-select {
+  flex: none;
+}
+.tags .gk-chip,
+.tags .gk-switch,
+.tags .format-chips {
+  flex: none;
+}
+.tags.open {
+  flex-wrap: wrap;
+}
+.tags-sep {
+  flex: none;
+  width: var(--gk-rule);
+  height: 20px;
+  margin: 0 4px;
+  background: var(--gk-line);
+}
+.tags .gk-chip.more {
+  border-style: dashed;
+}
+.meta .loose {
+  font-size: 13px;
+}
+.tags .gk-chip.clear {
+  background: var(--gk-ink);
+  color: var(--gk-paper);
+  border-color: var(--gk-ink);
+}
+.tags .gk-chip.clear .gk-ico {
+  width: 12px;
+  height: 12px;
+}
+
+/* Something here needs you (held deletes, folder access, a temporary add-on): the warn rule. */
+.banner {
+  margin: 12px 24px 0;
+  padding: 10px 14px;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-warn);
+  border-radius: var(--gk-r);
+  font-family: var(--gk-font-prose);
+  font-size: 15px;
+}
+.banner > :is(b, strong):first-child {
+  color: var(--gk-warn);
+}
+
+/* ---- grid ---------------------------------------------------------------- */
+main {
+  padding: 14px 24px 64px;
+}
+/* Above the grid: the count, then how it is ordered and filtered; the keys on the right. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 2px 0 16px;
+}
+/* The key hints keep to one line: pairs that don't fit drop out, "? all keys" always stays. */
+.meta .keys {
+  display: flex;
+  flex: 1 1 160px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0 4px;
+  min-width: 0;
+  height: 1.9em;
+  overflow: hidden;
+  margin-left: auto;
+}
+.meta .keys .pair {
+  white-space: nowrap;
+}
+.meta .keys .linkish {
+  order: -1;
+  white-space: nowrap;
+}
+.count-pill {
+  font: 600 13px/1.2 var(--gk-font-facts);
+  letter-spacing: 0.04em;
+}
+.meta .keys {
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+}
+.meta .keys .gk-kbd {
+  margin: 0 2px 0 8px;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* Every picture keeps its own proportions at one height for the whole
+     grid: a card is the row height times its aspect ratio (--r) wide, plus
+     its mat and side rules. Rows are not stretched to the edge, since that
+     would make some rows taller than others. */
+  --row: 190px;
+  /* The paper mat around a picture: a catalogue card by day, none at night. */
+  --mat: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 18px;
+}
+:root[data-theme="night"] .grid {
+  --mat: 0px;
+}
+.grid > li {
+  --r: 1;
+  flex: 0 0 calc(var(--row) * var(--r) + 2 * var(--mat) + 2 * var(--gk-rule));
+  max-width: 100%;
+  min-width: 0;
+  animation: card-in var(--gk-med) var(--gk-out) both;
+  animation-delay: calc(min(var(--i, 0), 20) * 12ms);
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+  }
+}
+.card {
+  --tilt: 0deg;
+  position: relative;
+  height: 100%;
+  padding: var(--mat) var(--mat) 0;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  transform: rotate(var(--tilt));
+  transition:
+    transform var(--gk-fast) var(--gk-out),
+    box-shadow var(--gk-fast) var(--gk-out);
+}
+/* Night: photocopies taped down a degree off straight, alternating. */
+.grid > li:nth-child(odd) .card {
+  --tilt: calc(var(--gk-tilt) * -1);
+}
+.grid > li:nth-child(3n + 2) .card {
+  --tilt: calc(var(--gk-tilt) * 0.6);
+}
+/* The tile under the pointer or the keyboard lifts, with a small tilt (at most 2deg). */
+.card:hover,
+.card:focus-within {
+  z-index: 1;
+  transform: translateY(-3px) rotate(var(--gk-lift-tilt));
+  box-shadow: 4px 5px 0 var(--gk-sel);
+}
+.grid > li:nth-child(even) .card:hover,
+.grid > li:nth-child(even) .card:focus-within {
+  transform: translateY(-3px) rotate(calc(var(--gk-lift-tilt) * -1));
+}
+.card-open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+/* The keyboard ring sits on the button that fills the card (no :has() needed). */
+.card-open:focus-visible {
+  outline: 2px solid var(--gk-act);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  outline: 1px solid var(--gk-line);
+}
+:root[data-theme="night"] .thumb {
+  outline: 0;
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.thumb img,
+.thumb video,
+.thumb .media-placeholder {
+  width: 100%;
+  aspect-ratio: var(--r, 1);
+  object-fit: cover;
+  display: block;
+  background: var(--gk-paper-2);
+}
+.media-placeholder {
+  background: var(--gk-paper-2);
+  animation: placeholder 1.2s ease-in-out infinite alternate;
+}
+@keyframes placeholder {
+  to {
+    opacity: 0.55;
+  }
+}
+/* Hidden until asked: a blur, not a change of colour. */
+.card.nsfw img,
+.card.nsfw video {
+  filter: blur(26px);
+  transform: scale(1.15);
+}
+.nsfw-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--gk-stamp-tilt));
+  padding: 3px 8px;
+  font: 700 12px/1.2 var(--gk-font-facts);
+  letter-spacing: 0.12em;
+  color: var(--gk-on-mark);
+  background: var(--gk-mark);
+}
+/* VIDEO, beside where it came from; the rest of a picture's facts are in its hover card. */
+.type-badge {
+  flex: none;
+  padding: 1px 5px;
+  font: 600 12px/1.1 var(--gk-font-facts);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.type-badge {
+  color: var(--gk-on-act);
+  background: var(--gk-ink);
+}
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 4px 9px;
+  min-width: 0;
+}
+:root[data-theme="night"] .caption {
+  padding: 7px 9px 9px;
+}
+.caption .where {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 15px;
+  line-height: 1.15;
+}
+:root[data-theme="night"] .caption .where {
+  font-family: var(--gk-font-facts);
+  font-weight: 700;
+  font-size: 13px;
+}
+.caption .where {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Corner actions: top right; nothing else sits on the picture. */
+.quick {
+  position: absolute;
+  top: calc(var(--mat) + 6px);
+  right: calc(var(--mat) + 6px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 2 * var(--mat) - 12px);
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--gk-fast);
+}
+.card:hover .quick,
+.card:focus-within .quick {
+  opacity: 1;
+}
+.quick-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: 1px solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+.quick-btn:hover {
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+}
+.quick-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.quick-btn.copy {
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+  border-color: var(--gk-act);
+}
+.quick-btn.star.on {
+  color: var(--gk-on-act);
+  background: var(--gk-sel);
+  border-color: var(--gk-sel);
+}
+/* Favourite: a small mark in the caption's corner, clear of the picture and its badges. */
+.star-flag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  color: var(--gk-on-act);
+  background: var(--gk-ink);
+}
+.grid .sentinel {
+  flex: 0 0 100%;
+  max-width: none;
+  height: 1px;
+  animation: none;
+}
+
+/* ---- empty and no results ------------------------------------------------ */
+.empty {
+  max-width: 560px;
+  margin: 56px auto;
+  padding: 28px 30px 30px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+}
+.empty-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+.empty > p {
+  font-size: 15px;
+}
+.empty h2 {
+  margin: 16px 0 6px;
+  font-size: 28px;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+  display: grid;
+  text-align: left;
+  counter-reset: none;
+}
+.steps li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0;
+  font-size: 15px;
+  border-top: 1px solid var(--gk-line);
+}
+.steps li:last-child {
+  border-bottom: 1px solid var(--gk-line);
+}
+.step-n {
+  min-width: 2.4em;
+  font: 600 12px/1 var(--gk-font-facts);
+  color: var(--gk-ink-3);
+}
+.keep-chip {
+  padding: 1px 8px;
+  font: 700 12px/1.4 var(--gk-font-facts);
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.empty-actions a {
+  text-decoration: none;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 0;
+}
+.no-results .big {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+/* ---- detail drawer ------------------------------------------------------- */
+/* A sheet from the right: the catalogue entry for one picture. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--gk-shadow-c) 45%, transparent);
+  animation: fade var(--gk-fast) var(--gk-out) both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.detail {
+  position: relative;
+  width: min(560px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  padding: 14px 24px 28px;
+  background: var(--gk-panel);
+  border-left: var(--gk-rule) solid var(--gk-edge);
+  animation: slide-in var(--gk-med) var(--gk-out) both;
+  scrollbar-width: thin;
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--gk-font-facts);
+}
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 180px;
+  padding: 14px;
+  background: var(--gk-paper);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.stage img,
+.stage video {
+  max-width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+}
+.stage .media-placeholder {
+  width: 100%;
+  height: 240px;
+}
+/* Under the picture: the KEPT stamp and the facts of the entry. */
+.entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 14px 0 2px;
+}
+.entry-facts {
+  font: 500 12px/1.5 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+  letter-spacing: 0.02em;
+}
+.action-bar {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 -24px;
+  padding: 12px 24px;
+  background: var(--gk-panel);
+  border-bottom: 1px solid var(--gk-line);
+}
+/* Unkeep is reversible: a plain button, never the "needs you" colour. It and the NSFW mark sit on a
+   quieter line under the actions you reach for, since they change the picture rather than use it. */
+.action-bar .quiet-acts {
+  flex-basis: 100%;
+  display: flex;
+  gap: 16px;
+  margin: 2px 0 0;
+  font: 500 12px/1.5 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+}
+.action-bar .quiet-acts .linkish {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail section {
+  padding: 16px 0;
+  border-top: 1px solid var(--gk-line);
+}
+.detail section:first-of-type {
+  border-top: 0;
+}
+.detail h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.small {
+  font-size: 13px;
+}
+.detail .gk-muted.small,
+.detail .foot {
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+}
+
+/* "What is this?": the AI's note, in the AI ink. */
+.what {
+  margin-top: 2px;
+}
+.what-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.what-head h3 {
+  margin: 0;
+}
+.what.pending .what-head h3::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: var(--gk-ai);
+  animation: pulse 900ms ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+.meme-id {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: var(--gk-paper);
+  border: var(--gk-rule) solid var(--gk-ai);
+  border-radius: var(--gk-r);
+}
+.meme-id .gk-eyebrow {
+  grid-column: 1 / -1;
+  color: var(--gk-ai);
+}
+.meme-name {
+  margin: 0;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  letter-spacing: var(--gk-title-spacing);
+  font-size: 24px;
+  line-height: 1.1;
+}
+.lore {
+  grid-row: 2 / 4;
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px/1.2 var(--gk-font-facts);
+}
+.lore.search {
+  font-weight: 400;
+  color: var(--gk-ink-2);
+}
+.confidence {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border: 1px solid var(--gk-ai);
+  overflow: hidden;
+}
+.confidence span {
+  display: block;
+  height: 100%;
+  background: var(--gk-ai);
+}
+.description {
+  margin: 0 0 10px;
+  font-family: var(--gk-font-prose);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ai-row .gk-eyebrow {
+  margin-right: 4px;
+}
+.ai-reads {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+}
+.ai-reads > p {
+  margin: 0;
+}
+/* A sentence, so the prose face. */
+.ai-said {
+  font-family: var(--gk-font-prose);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--gk-ink-2);
+}
+.ai-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--gk-font-prose);
+  font-size: 15px;
+}
+.image-text {
+  white-space: pre-wrap;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+}
+.what .error {
+  color: var(--gk-warn);
+  font-weight: 600;
+}
+details summary {
+  cursor: pointer;
+}
+
+/* variants */
+.variants {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  padding: 2px 4px 6px 0;
+  margin: 0;
+  overflow-x: auto;
+}
+.variant {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  background: var(--gk-paper-2);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  box-shadow: none;
+  cursor: pointer;
+}
+.variant img,
+.variant video,
+.variant .media-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* where it came from, drawn as a tiny thread */
+.thread {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.post-title {
+  margin: 0;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 16px;
+}
+.bubble {
+  padding: 8px 12px;
+  font-family: var(--gk-font-prose);
+  font-size: 15px;
+  background: var(--gk-paper);
+  border: 1px solid var(--gk-line);
+  border-radius: var(--gk-r);
+}
+.bubble p {
+  margin: 2px 0 0;
+}
+.bubble.this {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 18px;
+  font-family: var(--gk-font-facts);
+  font-size: 13px;
+  border: var(--gk-rule) solid var(--gk-edge);
+}
+.bubble.reply {
+  margin-left: 36px;
+  color: var(--gk-ink-2);
+}
+.origin a.gk-btn {
+  text-decoration: none;
+}
+.foot {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .bar,
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .tags {
+    padding-left: 16px;
+  }
+  .meta .keys {
+    display: none;
+  }
+  .grid {
+    --row: 130px;
+    gap: 14px 12px;
+  }
+}
+
+/* ---- bulk import --------------------------------------------------------- */
+.overlay.center {
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.import-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  box-shadow: var(--gk-soft);
+  animation: import-in var(--gk-med) var(--gk-out) both;
+}
+@keyframes import-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+.import-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.import-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.import-head .close {
+  margin-left: auto;
+}
+.sticker-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  color: var(--gk-ink);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.sticker-icon .gk-ico {
+  width: 20px;
+  height: 20px;
+}
+/* One source the import reads by itself (Reddit saved posts), above the drop zone for files. */
+.source-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.source-text {
+  display: grid;
+  flex: 1 1 260px;
+  gap: 4px;
+}
+.source-text b {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 17px;
+}
+.source-fact {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  color: var(--gk-ink-3);
+}
+.source-note {
+  color: var(--gk-warn);
+  font-weight: 600;
+}
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.import-next {
+  margin: 4px 0 0;
+  max-width: 46ch;
+}
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 26px 20px;
+  text-align: center;
+  background: var(--gk-paper);
+  border: var(--gk-rule) dashed var(--gk-ink-3);
+  border-radius: var(--gk-r);
+  transition:
+    background var(--gk-fast),
+    border-color var(--gk-fast);
+}
+.dropzone.over {
+  background: var(--gk-panel);
+  border-style: solid;
+  border-color: var(--gk-act);
+}
+.dropzone p {
+  margin: 0;
+  max-width: 44ch;
+}
+.drop-title {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 17px;
+}
+.drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.import-panel > .gk-muted.small {
+  margin: 12px 0 0;
+  text-align: center;
+}
+.import-status {
+  margin: 20px 0;
+  text-align: center;
+  font-weight: 600;
+}
+.import-progress,
+.import-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.bar-track {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: var(--gk-paper);
+  border: 1px solid var(--gk-edge);
+}
+.bar-track span {
+  display: block;
+  height: 100%;
+  background: var(--gk-ink);
+  transition: width var(--gk-med) var(--gk-out);
+}
+.import-count {
+  margin: 0;
+  font-family: var(--gk-font-title);
+  font-size: 18px;
+}
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tally li {
+  padding: 3px 10px;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+  background: var(--gk-paper);
+  border: 1px solid var(--gk-edge);
+}
+.tally li.new {
+  background: var(--gk-ink);
+  color: var(--gk-on-act);
+  border-color: var(--gk-ink);
+}
+.tally li.bad {
+  border-color: var(--gk-warn);
+}
+.import-progress .current {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--gk-font-facts);
+}
+.ai-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--gk-ai);
+  font-weight: 600;
+}
+.ai-note::before {
+  content: var(--gk-ai-mark);
+}
+.ai-note.bad {
+  color: var(--gk-warn);
+}
+.gk-btn.grape {
+  --bg: var(--gk-ai);
+  --fg: var(--gk-paper);
+}
+.import-done .notes {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+.import-done .notes summary {
+  cursor: pointer;
+  color: var(--gk-ink-2);
+}
+.import-done .notes ul {
+  max-height: 160px;
+  overflow-y: auto;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+  color: var(--gk-ink-2);
+}
+.drop-hint {
+  position: fixed;
+  inset: 10px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--gk-paper) 70%, transparent);
+  border: 3px dashed var(--gk-act);
+  border-radius: var(--gk-r-lg);
+  animation: fade var(--gk-fast) ease both;
+}
+.drop-hint p {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 22px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  transform: rotate(var(--gk-stamp-tilt));
+}
+.drop-hint .gk-ico {
+  width: 24px;
+  height: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .import-panel,
+  .bar-track span {
+    animation: none;
+  }
+}
+
+/* ---- interaction polish -------------------------------------------------- */
+/* Panels take focus so their keys work; the ring is for the controls inside. */
+.detail:focus,
+.import-panel:focus,
+.shortcuts-sheet:focus {
+  outline: none;
+}
+.detail-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.detail-nav .position {
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.detail-nav .gk-btn:disabled {
+  opacity: 0.35;
+}
+.linkish {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--gk-r-sm);
+  cursor: pointer;
+}
+.linkish:hover {
+  color: var(--gk-ink);
+}
+
+/* The loading grid fades in only after a beat, so a fast library never flashes it. */
+.grid.skeleton {
+  animation: skeleton-in 200ms ease 400ms both;
+}
+/* Not a .card, so nothing that looks for cards (tests, keyboard nav) mistakes a placeholder for one. */
+.ghost-card {
+  display: block;
+  position: relative;
+  border: var(--gk-rule) solid var(--gk-line);
+  border-radius: var(--gk-r);
+  height: calc(var(--row) * 1.18);
+  background: var(--gk-paper-2);
+  border-color: var(--gk-line);
+  box-shadow: none;
+  animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes skeleton-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.shortcuts-sheet {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  box-shadow: var(--gk-soft);
+  animation: import-in var(--gk-med) var(--gk-out) both;
+}
+.shortcut-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 6px 26px;
+}
+.shortcut-groups h3 {
+  margin: 6px 0 8px;
+  font: 600 12px/1.2 var(--gk-font-facts);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gk-ink-2);
+}
+.shortcut-groups ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.shortcut-groups li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+.shortcut-groups .keys {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+  min-width: 124px;
+}
+
+.import-confirm {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--gk-paper-2);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.import-confirm p {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.import-confirm .drop-actions {
+  margin: 0;
+}
+
+.banner.temporary {
+  display: grid;
+  /* One column no wider than the banner, so the sentence wraps instead of running off the edge. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-weight: 500;
+}
+.banner.temporary p {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.banner.temporary ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.banner.temporary code {
+  font-size: 12px;
+  word-break: break-all;
+}
+.banner-actions {
+  display: flex;
+  gap: 8px;
+}
+/* An offer, not a problem: the plain edge, not the needs-you colour (ui/OwnModelOffer.tsx). */
+.banner.offer {
+  display: grid;
+  gap: 8px;
+  border-color: var(--gk-edge);
+}
+.banner.offer p {
+  margin: 0;
+}
+
+/* Order: a segmented control, the current choice lit. */
+.order {
+  display: inline-flex;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.order button {
+  padding: 6px 11px;
+  font: 600 12px/1.2 var(--gk-font-facts);
+  letter-spacing: 0.02em;
+  color: var(--gk-ink-2);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background var(--gk-fast), color var(--gk-fast);
+}
+.order button:hover:not(:disabled) {
+  color: var(--gk-ink);
+}
+.order button.on {
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+}
+.order button:focus-visible {
+  position: relative;
+}
+.order button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* A section title spanning the grid's whole width. */
+.grid > li.section-head {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 14px 0 -4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gk-line);
+  animation: none;
+}
+.grid > li.section-head:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.section-head .linkish {
+  margin-left: auto;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* "4 from this post": everything kept from one page, one click away. */
+.where-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+}
+/* On a narrow card the badge drops under the place instead of running past the caption. */
+.where-row .where {
+  min-width: 0;
+  max-width: 100%;
+}
+.page-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 5px;
+  font: 600 12px/1.1 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+  border: 1px solid var(--gk-line);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page-badge:hover {
+  color: var(--gk-ink);
+  border-color: var(--gk-edge);
+}
+.gk-chip.on.page-chip,
+.page-chip {
+  max-width: 100%;
+}
+.page-chip b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.page-chip .where {
+  font-weight: 600;
+  opacity: 0.75;
+}
+.same-page .variant {
+  position: relative;
+}
+.made-flag {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  padding: 1px 4px;
+  font: 600 11px/1.1 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: 1px solid var(--gk-edge);
+}
+.same-page .linkish {
+  margin-top: 8px;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* ---- shelf chips: their icons --------------------------------------------- */
+.shelves .gk-chip svg { width: 14px; height: 14px; }
+
+.quick-btn.keep {
+  width: auto;
+  padding: 0 10px;
+  display: flex;
+  gap: 4px;
+  font: 700 12px/1 var(--gk-font-facts);
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+  border-color: var(--gk-act);
+}
+.quick-btn.keep svg { width: 12px; height: 12px; }
+/* Already in your library (a followed shelf's card): a small ink label, not the stamp. */
+.kept-flag {
+  position: absolute;
+  top: calc(var(--mat, 0px) + 6px);
+  right: calc(var(--mat, 0px) + 6px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font: 700 12px/1.1 var(--gk-font-facts);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+  pointer-events: none;
+}
+.kept-flag svg { width: 11px; height: 11px; }
+.gk-switch.big input { min-width: 46px; height: 28px; }
+.share-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.share-actions.start { justify-content: flex-start; margin-top: 10px; }
+
+/* ---- Command bar (⌘K): actions, settings and pictures in one list ---------- */
+.overlay.command-overlay {
+  align-items: flex-start;
+  padding-top: min(14vh, 120px);
+}
+.command-bar {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(70vh, 560px);
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  box-shadow: var(--gk-soft);
+  overflow: hidden;
+  animation: import-in var(--gk-fast) var(--gk-out) both;
+}
+.command-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gk-line);
+}
+.command-input svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--gk-ink-2);
+}
+.command-input input {
+  flex: 1;
+  min-width: 0;
+  font: 500 16px/1.3 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: none;
+  border: 0;
+  outline: none;
+}
+.command-bar ul {
+  flex: 1;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+}
+.command-group {
+  margin: 10px 8px 4px;
+  font: 600 12px/1 var(--gk-font-facts);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gk-ink-2);
+}
+.command-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--gk-r);
+  cursor: pointer;
+  font-size: 15px;
+}
+.command-row.on {
+  color: var(--gk-on-act);
+  background: var(--gk-sel);
+}
+.command-row.on .gk-muted {
+  color: inherit;
+}
+.command-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--gk-ink);
+  border: 1px solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  background: var(--gk-panel);
+}
+.command-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.command-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.command-hint {
+  flex: none;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+}
+.command-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: var(--gk-r-sm);
+  border: 1px solid var(--gk-line);
+}
+.command-thumb img,
+.command-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.command-empty {
+  padding: 14px 10px;
+}
+.command-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--gk-line);
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+}
+.command-input input:focus,
+.command-input input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/* The animation sits over the still and appears once it can paint (Media.tsx LiveLayer). */
+.live-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.thumb .live-wrap {
+  display: block;
+}
+.live-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.live-layer.on {
+  opacity: 1;
+}
+.stage .live-layer {
+  object-fit: contain;
+  max-height: none;
+}
+
+/* Held deletes: a wipe from another device, kept here until the user chooses. */
+.banner.held {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+}
+.banner.held p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--gk-warn);
+}
+.banner.held small {
+  display: block;
+  margin-top: 2px;
+}
+.banner.held > div {
+  flex: 1;
+}
+.held-hand {
+  font-size: 26px;
+}
+.held-sheet {
+  width: min(560px, 100%);
+}
+.held-sheet p {
+  margin: 0;
+}
+.held-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.held-thumb {
+  aspect-ratio: 1;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  background: var(--gk-paper);
+}
+.held-thumb img,
+.held-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Rounded here instead of overflow: hidden on the tile (see lib/layout-guard.test.ts). */
+  border-radius: var(--gk-r-sm);
+}
+.held-thumb.more {
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--gk-font-facts);
+}
+.held-choices {
+  display: grid;
+  gap: 8px;
+}
+.held-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--gk-line);
+  border-radius: var(--gk-r);
+  cursor: pointer;
+}
+.held-choice.on {
+  border-color: var(--gk-sel);
+  box-shadow: inset 0 0 0 1px var(--gk-sel);
+}
+.held-choice small {
+  display: block;
+  color: var(--gk-ink-2);
+}
+.held-choice input {
+  margin-top: 4px;
+}
+/* A favourite's mark sits in the caption's corner: the caption's lines stop short of it. */
+.card:has(.star-flag) .caption {
+  padding-right: 26px;
+}
+.import-next .linkish {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* About and contact: a small sheet in the same family as Keyboard shortcuts. */
+.about-sheet {
+  width: min(460px, 100%);
+}
+.about-what {
+  margin: 4px 0 2px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.about-facts {
+  margin: 0 0 14px;
+  font: 12px/1.4 var(--gk-font-facts);
+}
+.about-sub {
+  margin: 14px 0 6px;
+  font: 600 12px/1.2 var(--gk-font-facts);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gk-ink-2);
+}
+.about-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: var(--gk-r-sm);
+  background: none;
+  color: var(--gk-ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.about-row:hover,
+.about-row:focus-visible {
+  background: var(--gk-paper-2);
+}
+.about-row .gk-kbd,
+.about-row kbd {
+  margin-left: auto;
+}
+.about-where {
+  margin-left: auto;
+  color: var(--gk-ink-2);
+  font-size: 13px;
+}
+.about-mail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.about-mail a {
+  color: var(--gk-ink);
+}
+.about-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.about-foot {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+  font-size: 13px;
+}
+.about-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gk-ink-2);
+}
+
+/* ---- the pane beside the grid (Inspector.tsx) ----------------------------- */
+/* The selected picture, at once: grid on the left, the pane on the right,
+   sticky under the header while the grid scrolls. Tokens only. */
+.browse.with-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+.inspector {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  scrollbar-width: thin;
+}
+.inspector header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.inspector .where {
+  font: var(--gk-title-weight) 15px/1.15 var(--gk-font-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inspector .view {
+  display: block;
+  position: relative;
+  width: 100%;
+  /* A fixed height, not an aspect ratio: the pane scrolls, and Firefox shrinks ratio boxes in a scroller. */
+  height: 206px;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  background: var(--gk-paper-2);
+  border: 1px solid var(--gk-line);
+  cursor: zoom-in;
+}
+.inspector .view :is(img, video, .media-placeholder) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.inspector h2 {
+  margin: 0;
+  font: var(--gk-title-weight) 18px/1.2 var(--gk-font-title);
+  overflow-wrap: anywhere;
+}
+.inspector .facts {
+  margin: -4px 0 0;
+  font: 12px/1.5 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+}
+.inspector h3,
+.doors h3 {
+  margin: 0 0 6px;
+  font: 12px/1.4 var(--gk-font-facts);
+  color: var(--gk-ink-3);
+}
+/* In the big view "Around it" is a section like the others, not the pane's small label. */
+.detail .doors h3 {
+  margin: 0 0 10px;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-style: var(--gk-title-style);
+  font-size: 17px;
+  line-height: 1.12;
+  color: inherit;
+}
+.inspector section {
+  padding: 0;
+  border: 0;
+}
+.inspector .tag-list {
+  margin: 0;
+}
+.inspector .post {
+  align-self: flex-start;
+  font-size: 14px;
+}
+
+/* Actions and doors: rows you press, each with its key on the right. */
+.acts,
+.doors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+:is(.act, .door) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  font: 14px/1.2 var(--gk-font-prose);
+  color: var(--gk-ink);
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--gk-line);
+  cursor: pointer;
+}
+:is(.act, .door):hover {
+  border-color: var(--gk-edge);
+}
+:is(.act, .door):focus-visible {
+  outline: 2px solid var(--gk-focus);
+  outline-offset: 1px;
+}
+.act.primary {
+  font-weight: 700;
+  border-color: var(--gk-edge);
+}
+.door .count {
+  font: 12px var(--gk-font-facts);
+  color: var(--gk-ink-3);
+}
+.door.all {
+  border-style: dashed;
+}
+.detail .doors ul {
+  max-width: 420px;
+}
+.inspector .view .live-wrap {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* ---- the big Peek (Detail.tsx) -------------------------------------------- */
+/* Enter on a picture: the picture as large as the window allows, its block beside it.
+   Narrow windows keep the sheet from the right, picture on top. */
+.overlay.peek-layer {
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+}
+.detail.peek {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  width: min(1320px, 100%);
+  height: min(900px, 100%);
+  padding: 0;
+  overflow: hidden;
+  border: var(--gk-rule) solid var(--gk-edge);
+  animation: peek-in var(--gk-med) var(--gk-out) both;
+}
+@keyframes peek-in {
+  from {
+    transform: scale(0.985);
+    opacity: 0;
+  }
+}
+.detail.peek .peek-stage {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  padding: 24px;
+  background: var(--gk-paper-2);
+  border: 0;
+  border-right: 1px solid var(--gk-line);
+  border-radius: 0;
+}
+.detail.peek .peek-stage :is(img, video) {
+  max-width: 100%;
+  max-height: 100%;
+}
+.detail.peek .peek-stage[style*="--natural-w"] :is(img, video) {
+  width: min(calc(var(--natural-w) * 2), 100%);
+  height: auto;
+  object-fit: contain;
+}
+.detail.peek .peek-stage .live-wrap {
+  display: contents;
+}
+.detail.peek .peek-side {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 24px 28px;
+  scrollbar-width: thin;
+}
+@media (max-width: 899px) {
+  .overlay.peek-layer {
+    padding: 0;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  .detail.peek {
+    display: block;
+    width: min(560px, 100%);
+    height: 100%;
+    overflow-y: auto;
+    border-width: 0 0 0 var(--gk-rule);
+  }
+  .detail.peek .peek-stage {
+    height: auto;
+    margin: 14px 24px 0;
+    border: var(--gk-rule) solid var(--gk-edge);
+  }
+  .detail.peek .peek-stage :is(img, video) {
+    max-height: 40vh;
+  }
+  .detail.peek .peek-side {
+    overflow: visible;
+  }
+}
+
+/* ---- pivots in the search box (App.tsx) ------------------------------------ */
+/* Where the grid stands: a moment, around a picture, one post. Inverted, like
+   every selected thing; × or ⌫ in the empty box takes one off. */
+.search .token {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 6px 0 8px;
+  font: 13px/1 var(--gk-font-prose);
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+  border: 0;
+  border-radius: var(--gk-r);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.search .token b {
+  min-width: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The place and count are in the grid's own line and the token's tip; the name keeps the room. */
+.search .token :is(.where, .count) {
+  display: none;
+}
+.search .token .gk-ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.search .token:focus-visible {
+  outline: 2px solid var(--gk-focus);
+  outline-offset: 1px;
+}
+
+/* ---- stacks (trial) ---------------------------------------------------------- */
+/* A card that stands for its whole post: two sheets showing behind it. */
+.card.stacked {
+  box-shadow:
+    5px 5px 0 -1px var(--gk-panel),
+    5px 5px 0 0 var(--gk-edge),
+    10px 10px 0 -1px var(--gk-panel),
+    10px 10px 0 0 var(--gk-edge);
+}
+
+/* Seen lately: scrolled past, not kept. Under the library and set apart from
+   it by a dashed edge, so nobody takes one of these for their own. */
+.seen {
+  margin-top: 34px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--gk-edge);
+}
+.seen-head > .gk-muted:not(.keys) {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.seen-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+.seen-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.seen-head .keys {
+  margin-left: auto;
+  white-space: nowrap;
+  font: 12px/1.4 var(--gk-font-facts);
+}
+.seen-card {
+  background: transparent;
+  border-style: dashed;
+}
+.seen-card .caption .why {
+  font: 12px/1.4 var(--gk-font-facts);
+  color: var(--gk-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-btn.words {
+  width: auto;
+  padding: 0 10px;
+  font: 700 13px/1 var(--gk-font-prose);
+}
+.seen-pane {
+  border-style: dashed;
+}
+.seen-pane .view {
+  cursor: default;
+}
+.seen-pane .view.nsfw :is(img, video) {
+  filter: blur(26px);
+}
+.seen-pane .said {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.look-sheet .acts .act svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: -1px;
+  color: var(--gk-ink-3);
+}
+
+/* ---- versions of one picture -------------------------------------------- */
+/* A pile's ticks: one per version, on the picture, while it is hovered or has the keys. */
+.card .thumb {
+  position: relative;
+}
+.version-ticks {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--gk-fast) var(--gk-out);
+}
+.card:hover .version-ticks,
+.card:focus-within .version-ticks {
+  opacity: 1;
+}
+.version-ticks i {
+  flex: 1;
+  height: 4px;
+  background: color-mix(in srgb, var(--gk-over) 45%, transparent);
+  outline: 1px solid var(--gk-scrim);
+}
+.version-ticks i.on {
+  background: var(--gk-over);
+}
+.versions-badge {
+  cursor: default;
+}
+/* A badge is never cut off: it drops under the place, and says less on a narrow card. */
+.page-badge {
+  overflow: visible;
+  white-space: nowrap;
+  container-type: normal;
+}
+.page-badge .short {
+  display: none;
+}
+.card {
+  container-type: inline-size;
+}
+@container (max-width: 150px) {
+  .page-badge .long {
+    display: none;
+  }
+  .page-badge .short {
+    display: inline;
+  }
+}
+/* The strip in the pane and the big view. */
+.version-strip ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.version-strip .version {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 64px;
+  padding: 2px;
+  background: none;
+  border: 1px solid var(--gk-line);
+  color: var(--gk-ink-2);
+  font: 12px/1.2 var(--gk-font-facts);
+  text-align: left;
+  cursor: pointer;
+}
+.version-strip .version :is(img, video, .media-placeholder) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.version-strip .version.on {
+  color: var(--gk-ink);
+  border-color: var(--gk-sel);
+  outline: 1px solid var(--gk-sel);
+}
+.version-strip .version:focus-visible {
+  box-shadow: var(--gk-focus);
+}
+.version-face {
+  display: none;
+}
+.version-face.on {
+  display: contents;
+}
+
+/* On a shared shelf: who added the picture, and when. A fact, in the facts face beside the others. */
+.added-by {
+  margin: 2px 0 0;
+}
+.shelves .added-filter { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--gk-size-nav); }
+.shelves .added-filter .count { font-family: var(--gk-font-facts); font-size: var(--gk-size-facts); }
+/* Outside the grid too: the pane, the big view and its strips keep an NSFW picture blurred until the switch is on. */
+.hide-nsfw :is(.inspector .view.nsfw, .peek-stage.nsfw, .variant.nsfw, .version.nsfw) {
+  overflow: hidden;
+}
+.hide-nsfw :is(.inspector .view.nsfw, .peek-stage.nsfw, .variant.nsfw, .version.nsfw) :is(img, video) {
+  filter: blur(26px);
+}
+.peek-stage .veil {
+  display: none;
+}
+/* Veiled: the video's own controls stay out of reach until it is shown. */
+.hide-nsfw .peek-stage.nsfw :is(img, video) {
+  pointer-events: none;
+}
+.hide-nsfw .peek-stage.nsfw .veil {
+  display: inline-flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ---- after an update: what changed, quietly (not a warning) --------------- */
+.banner.what-changed {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-color: var(--gk-edge);
+}
+.banner.what-changed > div {
+  flex: 1;
+}
+.banner.what-changed p {
+  margin: 0;
+}
+.banner.what-changed ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.banner.what-changed > .gk-ico {
+  margin-top: 3px;
+}

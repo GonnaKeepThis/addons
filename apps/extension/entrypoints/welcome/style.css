@@ -1,0 +1,482 @@
+.welcome {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 28px 80px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spacer {
+  flex: 1;
+}
+
+/* ---- hero ---------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 56px 0 48px;
+}
+.hero h1 {
+  margin: 10px 0 18px;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.hl {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  white-space: nowrap;
+  color: var(--gk-on-act);
+  padding: 0 0.12em;
+}
+.hl::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.02em 0.02em;
+  z-index: -1;
+  background: var(--gk-ink);
+  border-radius: var(--gk-r);
+  /* Straight by day; a photocopied label slapped on a little crooked by night. */
+  transform: rotate(calc(var(--gk-tilt) * -1.5));
+}
+.sub {
+  max-width: 48ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--gk-ink-2);
+  margin: 0 0 28px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cta a {
+  text-decoration: none;
+}
+.gk-btn.big {
+  min-height: 46px;
+  padding: 10px 22px;
+  font-size: 16px;
+}
+
+/* ---- Firefox on a Mac ---------------------------------------------------- */
+.mac-keys {
+  padding: 18px 20px;
+  margin-bottom: 40px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.mac-keys h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.mac-keys p {
+  margin: 0 0 12px;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mac-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ---- already have a pile ------------------------------------------------ */
+.bring-in {
+  padding: 24px 0 8px;
+  margin-bottom: 40px;
+  border-top: var(--gk-rule) solid var(--gk-line);
+}
+.bring-in h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.bring-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.bring-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.bring-card b {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 18px;
+}
+.bring-card .fact {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  color: var(--gk-ink-3);
+}
+.bring-actions {
+  margin-top: 6px;
+}
+.bring-actions a {
+  text-decoration: none;
+}
+@media (max-width: 640px) {
+  .bring-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the pretend post */
+.tryit {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.post {
+  width: min(380px, 100%);
+  padding: 14px 16px 12px;
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  transform: rotate(var(--gk-tilt));
+}
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 13px var(--gk-font-facts);
+}
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-ink);
+}
+.post-title {
+  margin: 8px 0 10px;
+  font-family: var(--gk-font-title);
+  font-size: 19px;
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  line-height: 1.2;
+}
+/* aspect-ratio with overflow hidden is fine here: not in a scroller. */
+.post-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--gk-paper-2);
+  border-radius: var(--gk-r);
+  overflow: hidden;
+}
+.post-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fake-keep {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  font: 700 13px/1 var(--gk-font-facts);
+  letter-spacing: 0.04em;
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+  border: var(--gk-bw) solid var(--gk-paper);
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+}
+.fake-keep:hover {
+  outline: var(--gk-bw) solid var(--gk-act);
+}
+/* Kept: the stamp, the one flourish. */
+.fake-keep.kept {
+  color: var(--gk-on-mark);
+  background: var(--gk-mark);
+  transform: rotate(var(--gk-stamp-tilt));
+  animation: gk-stamp var(--gk-fast) var(--gk-out) both;
+}
+.post-foot {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font: 13px var(--gk-font-facts);
+}
+.post-foot .gk-ico {
+  vertical-align: -3px;
+}
+.tryit figcaption {
+  max-width: 380px;
+  font: 15px/1.5 var(--gk-font-prose);
+  color: var(--gk-ink-2);
+  text-align: center;
+}
+.welcome-error {
+  color: var(--gk-warn);
+}
+
+/* the reply under the post: where the picker sends for real */
+.reply {
+  margin-left: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.reply.waiting {
+  opacity: 0.45;
+}
+.reply-box {
+  min-height: 40px;
+  max-height: 140px;
+  padding: 8px 10px;
+  overflow: auto;
+  font: 15px/1.4 var(--gk-font-prose);
+  background: var(--gk-paper);
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+  outline: none;
+}
+.reply-box:focus {
+  box-shadow: var(--gk-focus-field);
+}
+.reply-box[data-empty="true"]::before {
+  content: "Reply";
+  color: var(--gk-ink-3);
+}
+.reply-box[data-empty="true"]:focus::before {
+  content: "";
+}
+.reply-box img,
+.reply-sent img {
+  display: block;
+  max-width: 120px;
+  max-height: 90px;
+  border-radius: var(--gk-r);
+}
+.comment,
+.reply-sent {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  font: 13px var(--gk-font-facts);
+}
+.reply-sent {
+  margin-left: 26px;
+}
+.comment-text {
+  display: block;
+  margin-top: 2px;
+  font: 15px/1.4 var(--gk-font-prose);
+}
+.avatar.small {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.reply-sent img {
+  margin-top: 6px;
+}
+.avatar.you {
+  background: var(--gk-act);
+}
+
+.keep-chip {
+  padding: 1px 8px;
+  font: 700 12px var(--gk-font-facts);
+  color: var(--gk-on-act);
+  background: var(--gk-act);
+  border-radius: var(--gk-r-pill);
+}
+
+/* ---- extras -------------------------------------------------------------- */
+.extras {
+  margin-top: 72px;
+}
+.extras h2 {
+  font-size: 30px;
+  margin: 0 0 16px;
+}
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.extra {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-line);
+  border-radius: var(--gk-r);
+  transition: border-color var(--gk-fast);
+}
+.extra:hover {
+  color: inherit;
+  border-color: var(--gk-edge);
+}
+.extra:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.extra b {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 19px;
+}
+.extra .gk-muted {
+  font-size: var(--gk-size-prose);
+  line-height: 1.45;
+}
+.extra-ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--gk-ink);
+  border: var(--gk-bw) solid currentColor;
+  border-radius: var(--gk-r);
+}
+.extra-ico .gk-ico {
+  width: 18px;
+  height: 18px;
+}
+.privacy {
+  margin-top: 22px;
+  font-size: var(--gk-size-prose);
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .extra-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- first steps: tick themselves as they are done ----------------------- */
+.first-steps h2 {
+  margin: 0 0 26px;
+  font-size: 30px;
+}
+.first-steps h2 .gk-muted {
+  font: 14px var(--gk-font-facts);
+  text-transform: none;
+}
+.first-steps ol {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.first-steps li {
+  position: relative;
+  padding: 28px 22px 20px;
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  counter-increment: step;
+}
+.first-steps li.done {
+  border-color: var(--gk-line);
+}
+.first-steps li.done b,
+.first-steps li.done p {
+  color: var(--gk-ink-3);
+}
+.first-steps .tick {
+  position: absolute;
+  top: -20px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font: 700 18px var(--gk-font-facts);
+  background: var(--gk-paper);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-dot);
+}
+.first-steps .tick:empty::before {
+  content: counter(step);
+}
+.first-steps li.done .tick {
+  background: var(--gk-ink);
+  border-color: var(--gk-ink);
+  color: var(--gk-on-act);
+  animation: gk-stamp var(--gk-fast) var(--gk-out) both;
+  --gk-stamp-tilt: 0deg;
+}
+.first-steps li b {
+  display: block;
+  margin: 6px 0;
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  text-transform: var(--gk-title-case);
+  font-size: 22px;
+}
+.first-steps li b .gk-muted {
+  font: 13px var(--gk-font-facts);
+  text-transform: none;
+}
+.first-steps li p {
+  margin: 0;
+  font-size: var(--gk-size-prose);
+  color: var(--gk-ink-2);
+  line-height: 1.6;
+}
+.first-steps li a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.first-steps li a svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+.first-steps .pin-tip {
+  margin: 26px 0 0;
+  padding: 10px 14px;
+  border: var(--gk-bw) solid var(--gk-line);
+  border-radius: var(--gk-r);
+  font-size: var(--gk-size-prose);
+}
+.first-steps .pin-tip svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+@media (max-width: 820px) {
+  .first-steps ol {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+.bring-back {
+  margin: 14px 0 0;
+  font-size: 15px;
+}

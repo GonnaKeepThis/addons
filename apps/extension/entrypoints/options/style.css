@@ -1,0 +1,1392 @@
+/*
+ * The Control Center's sheets. Tokens and shared components come from ui/base.css. The
+ * sections use plain markup (section.card, label.field, label.check, .actions,
+ * .status) and get the sticker look from here, so new sections need no classes
+ * beyond those.
+ */
+.spacer {
+  flex: 1;
+}
+
+section.card {
+  scroll-margin-top: 20px;
+  margin-bottom: 26px;
+  padding: 20px 24px 24px;
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+  box-shadow: var(--gk-hard-lg);
+}
+section.card:target {
+  box-shadow: var(--gk-focus);
+}
+section.card h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+section.card p.lead,
+.lead {
+  color: var(--gk-say);
+  margin: 0 0 16px;
+  max-width: 62ch;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 6px 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.field > span {
+  font-weight: 600;
+}
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="number"],
+.field select {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--gk-paper);
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  transition: box-shadow var(--gk-fast);
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  box-shadow: var(--gk-focus-field);
+}
+.field small {
+  grid-column: 2;
+  color: var(--gk-say);
+}
+
+/* Checkboxes in settings are switches. */
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0 14px;
+  cursor: pointer;
+}
+.check input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  flex: none;
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-pill);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--gk-fast);
+}
+.check input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-ink);
+  transition: transform var(--gk-med) var(--gk-pop);
+}
+.check input[type="checkbox"]:checked {
+  background: var(--gk-act);
+  color: var(--gk-on-accent);
+}
+.check input[type="checkbox"]:checked::after {
+  transform: translateX(16px);
+  background: var(--gk-on-accent);
+}
+/* A switch that belongs to the one above it. */
+.check.indent {
+  margin-left: 28px;
+}
+.check:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Plain buttons in sections get the sticker button look. */
+section.card button:not(.link):not(.gk-chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 16px;
+  font-family: var(--gk-font-display);
+  font-weight: 650;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-pill);
+  box-shadow: var(--gk-hard);
+  cursor: pointer;
+  transition:
+    transform var(--gk-fast) var(--gk-out),
+    box-shadow var(--gk-fast) var(--gk-out);
+}
+section.card button:not(.link):not(.gk-chip):hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: none;
+}
+section.card button:not(.link):not(.gk-chip):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+/* Tabs in a card keep the tab look (ui/base.css .gk-tabs): words with the chosen one underlined, not two stickers. */
+section.card .gk-tabs button[role="tab"]:not(.link):not(.gk-chip) {
+  min-height: 0;
+  padding: 7px 0;
+  font: 600 13px/1.2 var(--gk-font-facts);
+  color: var(--gk-ink-3);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+section.card .gk-tabs button[role="tab"][aria-selected="true"]:not(.link):not(.gk-chip) {
+  color: var(--gk-ink);
+  border-bottom-color: var(--gk-sel);
+}
+/* Same weight as the sticker rule above, or primary buttons in cards come out white. */
+section.card button.primary:not(.link):not(.gk-chip) {
+  background: var(--gk-pink);
+  color: var(--gk-on-accent);
+}
+section.card button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.status {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  background: var(--gk-paper);
+  animation: gk-toast-in var(--gk-med) var(--gk-pop) both;
+}
+.status.ok {
+  background: color-mix(in srgb, var(--gk-lime) 40%, var(--gk-panel));
+}
+.status.error {
+  background: color-mix(in srgb, var(--gk-warn) 18%, var(--gk-panel));
+}
+.status ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+kbd {
+  font-family: var(--gk-font-mono);
+}
+
+details {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--gk-line);
+}
+details summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--gk-ink-2);
+}
+details p,
+details li {
+  line-height: 1.55;
+}
+code {
+  font-family: var(--gk-font-mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  background: transparent;
+  border-radius: var(--gk-r-sm);
+}
+pre {
+  background: transparent;
+  border: 1.5px solid var(--gk-line);
+  border-radius: var(--gk-r-sm);
+  padding: 12px;
+  overflow-x: auto;
+  font-size: var(--gk-size-prose);
+}
+p.small {
+  font-size: var(--gk-size-prose);
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .field {
+    grid-template-columns: 1fr;
+  }
+  .field small {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.suggest,
+.picker-sites {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid var(--gk-line);
+}
+.suggest h3,
+.picker-sites h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.suggest p:not(.lead) {
+  max-width: 62ch;
+}
+
+/* Settings > Usage diary: the numbers so far. */
+.diary-report {
+  margin: 14px 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+/* ---- Overview: where your stuff lives, and the Connect sheets ---------------- */
+.setup {
+  scroll-margin-top: 20px;
+  margin-bottom: 30px;
+}
+/* What happened: the map's history, one line per moment. */
+.happened h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+.happened h3 .gk-muted {
+  font: 400 var(--gk-size-facts) var(--gk-font-facts);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.happened ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.happened li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--gk-line);
+  font-size: var(--gk-size-prose);
+}
+.happened .when {
+  flex: none;
+  width: 150px;
+  white-space: nowrap;
+  color: var(--gk-ink-2);
+  font-size: var(--gk-size-prose);
+  font-variant-numeric: tabular-nums;
+}
+.happened .what {
+  flex: 1;
+  min-width: 0;
+}
+.happened a {
+  flex: none;
+  font-family: var(--gk-font-display);
+  font-weight: 650;
+  color: var(--gk-ink);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Check everything: one button, then one line per place. */
+.self-check {
+  margin-top: 16px;
+}
+.self-check-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.self-check ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 6px 12px;
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+}
+.self-check li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: var(--gk-size-prose);
+}
+.self-check li + li {
+  border-top: 1px solid var(--gk-line);
+}
+.self-check .text {
+  flex: 1;
+  min-width: 0;
+}
+.self-check .mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gk-r-dot);
+  border: 1.5px solid var(--gk-edge);
+  font-weight: 900;
+  font-size: var(--gk-size-prose);
+  color: var(--gk-ink);
+}
+.self-check .ok .mark {
+  background: var(--gk-lime);
+  color: var(--gk-on-accent);
+}
+.self-check .warn .mark {
+  background: var(--gk-sun);
+  color: var(--gk-on-accent);
+}
+.self-check .off .mark {
+  background: transparent;
+  color: var(--gk-ink-3);
+  border-color: var(--gk-line);
+}
+.self-check .off .text {
+  color: var(--gk-say);
+}
+
+/* .sheet, .sheet-backdrop: shared, in ui/base.css. */
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sheet-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.sheet-lead {
+  color: var(--gk-say);
+  line-height: 1.5;
+}
+.connect p {
+  line-height: 1.5;
+}
+.connect .small,
+.sheet .small {
+  font-size: var(--gk-size-prose);
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.kinds .count {
+  margin-left: 6px;
+  font-size: var(--gk-size-prose);
+  opacity: 0.8;
+}
+.step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.step-n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--gk-font-display);
+  font-weight: 700;
+  background: var(--gk-paper);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-dot);
+}
+.step.done .step-n {
+  background: var(--gk-lime);
+  color: var(--gk-on-accent);
+}
+.step-body > b {
+  display: block;
+  margin: 3px 0 4px;
+  font-family: var(--gk-font-display);
+  font-size: 16px;
+}
+.step-body p {
+  margin: 0 0 8px;
+}
+.connect textarea,
+.connect input[type="text"],
+.connect input[type="password"],
+.connect select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--gk-ink);
+  background: var(--gk-paper);
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+}
+.connect textarea {
+  font-family: var(--gk-font-mono);
+  font-size: 12px;
+  resize: vertical;
+}
+.connect textarea:focus,
+.connect input:focus,
+.connect select:focus {
+  outline: none;
+  box-shadow: var(--gk-focus-field);
+}
+.connect .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.connect .row input {
+  flex: 1;
+  width: auto;
+  min-width: 160px;
+}
+.out {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.out svg {
+  width: 14px;
+  height: 14px;
+}
+.found {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  font-size: var(--gk-size-prose);
+  background: color-mix(in srgb, var(--gk-lime) 22%, var(--gk-panel));
+  border: 1.5px solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+}
+.found dt {
+  font-weight: 650;
+}
+.found dd {
+  margin: 0;
+  font-family: var(--gk-font-mono);
+  overflow-wrap: anywhere;
+}
+.field.inline {
+  grid-template-columns: 130px 1fr;
+  margin: 10px 0 0;
+}
+.advanced .field.inline {
+  margin-bottom: 8px;
+}
+.checks {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.checks li.todo {
+  color: var(--gk-ink-3);
+}
+.checks .ck {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-weight: 800;
+  font-size: var(--gk-size-prose);
+  border: 1.5px solid var(--gk-edge);
+  border-radius: var(--gk-r-dot);
+}
+.checks li.todo .ck {
+  border-color: var(--gk-line);
+  border-style: solid;
+}
+.checks li.busy .ck {
+  background: var(--gk-ink);
+  color: var(--gk-on-accent);
+}
+.checks li.ok .ck {
+  background: var(--gk-lime);
+  color: var(--gk-on-accent);
+}
+.checks li.error .ck {
+  background: var(--gk-warn);
+  color: var(--gk-on-accent);
+}
+.checks small {
+  display: block;
+  color: var(--gk-say);
+}
+.checks li.error small {
+  color: var(--gk-ink);
+  font-weight: 600;
+}
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 20px;
+}
+.sheet-actions.quiet {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--gk-line);
+}
+.ok-line {
+  margin: 6px 0 0;
+  font-weight: 650;
+  color: var(--gk-ink);
+}
+.ok-line::before {
+  content: "✓ ";
+}
+.connect .error {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--gk-warn) 18%, var(--gk-panel));
+  border: 1.5px solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+}
+.linkish {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gk-ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.linkish.danger {
+  text-decoration-color: var(--gk-danger);
+}
+.linkish.join {
+  margin: 4px 0 2px;
+  font-size: var(--gk-size-prose);
+}
+.phrase {
+  font-size: 15px;
+  padding: 6px 10px;
+}
+.connect .check {
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .field.inline {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* AI picture editing: the sample run's before and after. */
+.edit-sample {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.edit-sample figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.edit-sample img,
+.edit-sample-wait {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  background: transparent;
+}
+.edit-sample-wait {
+  animation: edit-sample-pulse 1.2s ease-in-out infinite alternate;
+}
+.edit-sample figcaption {
+  font-size: var(--gk-size-prose);
+  color: var(--gk-ink-2);
+}
+@keyframes edit-sample-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edit-sample-wait {
+    animation: none;
+  }
+}
+
+/* Choices laid out as cards, one of which is recommended. */
+.choices {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.choice {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit;
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  cursor: pointer;
+  transition: transform var(--gk-fast) var(--gk-out), box-shadow var(--gk-fast) var(--gk-out);
+}
+.choice.rec {
+  box-shadow: var(--gk-hard);
+}
+.choice:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: none;
+}
+.choice:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.choice-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gk-font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+.choice .gk-muted {
+  font-size: var(--gk-size-prose);
+  line-height: 1.45;
+}
+.tag {
+  padding: 0 8px;
+  font-family: var(--gk-font-display);
+  font-size: var(--gk-size-prose);
+  font-weight: 700;
+  color: var(--gk-ink);
+  border: 1.5px solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+}
+.tag.lime {
+  background: var(--gk-lime);
+  color: var(--gk-on-accent);
+}
+.tag.sun {
+  background: var(--gk-ok);
+  color: var(--gk-on-accent);
+}
+.tag.plain {
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+}
+.connect .field {
+  margin: 12px 0 0;
+}
+.usage {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+.mini {
+  margin: 20px 0 4px;
+  font-family: var(--gk-font-display);
+  font-size: 15px;
+}
+.connect .rows {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border-top: 1.5px solid var(--gk-line);
+}
+.connect .rows > li {
+  border-bottom: 1.5px solid var(--gk-line);
+}
+.connect .rows > li:not(:has(.row-head)) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+.row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 0;
+  font: inherit;
+  color: var(--gk-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.row-head svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--gk-fast) var(--gk-out);
+}
+.rows > li.open .row-head svg {
+  transform: rotate(90deg);
+}
+.block {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice,
+  .row-head svg {
+    transition: none;
+  }
+}
+.connect .field {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.connect .field > span.row {
+  font-weight: 400;
+}
+
+/* "Your AI": what the connections switch on, then one row per key. */
+.ai-lights {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+/* What AI can do here: rows with a status line, like the Control Center's. */
+.ai-lights li {
+  display: grid;
+  grid-template-columns: 20px minmax(12em, 1fr) minmax(0, auto);
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border: 0;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--gk-size-prose);
+}
+.ai-lights li:last-child {
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.ai-lights li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gk-ink);
+}
+.ai-lights li.on svg {
+  color: var(--gk-ok);
+}
+.ai-lights li.off {
+  border-style: solid;
+  background: transparent;
+  color: var(--gk-ink-3);
+}
+.ai-lights small {
+  font-size: var(--gk-size-prose);
+  color: var(--gk-ink-3);
+  text-align: right;
+  max-width: 24em;
+}
+/* What a job still needs is a clause, not a fact: the prose face (look rule: mono only for terse facts). */
+.ai-lights li.off small {
+  font: 13px/1.4 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+.ai-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 4px;
+  border-radius: var(--gk-r-dot);
+  border: 2px solid var(--gk-ink-3);
+}
+.ai-rows {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+/* One card per AI connection, the same for every provider: who, its key and where it lives; what it does; what is sent; its actions. */
+.ai-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+/* Who on the left (wrapping as it needs), where its key lives pinned top right: the same spot on every card, however long the left side. */
+.ai-row-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+}
+.ai-row-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+.ai-row-head > .key-scope-off {
+  grid-column: 1 / -1;
+}
+/* Model and key each stay whole on a line ("key sk-a…EwAA" never splits); a long one still breaks rather than overflow. */
+.ai-row-fact {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+  color: var(--gk-say);
+}
+.ai-row p {
+  margin: 0;
+}
+.ai-row .gk-leaves {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ai-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 4px;
+}
+.ai-row-actions:empty {
+  display: none;
+}
+.ai-row-stuck {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 8px 10px;
+  border-left: 3px solid var(--gk-warn);
+}
+/* Which keeps the connected AI reads: one line, the list behind Change. */
+.reads {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+}
+.reads p {
+  margin: 0;
+}
+.reads-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  font: 15px/1.4 var(--gk-font-prose);
+}
+.reads-list {
+  display: grid;
+}
+.reads-list > p {
+  margin-bottom: 8px;
+}
+.reads-list .gk-row-title {
+  font-size: 15px;
+}
+.reads-offer {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gk-ink);
+}
+.reads-offer .sheet-actions {
+  margin: 0;
+}
+.reads-marked {
+  padding-top: 8px;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+}
+.sample-edit {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+@media (max-width: 520px) {
+  .ai-lights li {
+    grid-template-columns: 20px 1fr;
+  }
+  .ai-lights small {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* Asked only when a pasted key has a shape we do not know. */
+.key-owner .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* A browser without sync: pasting a link code comes first. */
+.paste-choice {
+  cursor: default;
+  box-shadow: var(--gk-hard);
+}
+.paste-choice:hover {
+  transform: none;
+  box-shadow: var(--gk-hard);
+}
+.paste-choice textarea,
+.sync-start textarea {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: var(--gk-size-prose);
+  resize: vertical;
+}
+.paste-choice + .sheet-lead {
+  margin-top: 18px;
+}
+.sync-start {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  box-shadow: var(--gk-hard);
+  background: var(--gk-panel);
+}
+.sync-start .field {
+  margin: 0;
+}
+.start-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.by-hand > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.by-hand[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* ---- Your devices ---------------------------------------------------------- */
+.devices .dev {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 12px 4px;
+  border-top: 1.5px solid var(--gk-line);
+}
+.devices .dev:first-child { border-top: 0; }
+.devices .dev .ic {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--gk-r);
+  border: 2px solid var(--gk-edge);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: var(--gk-paper);
+}
+.devices .dev .nm { font: 700 16px/1.2 var(--gk-font-display); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.devices .dev .act { grid-column: 3; grid-row: 1 / 3; }
+.devices .dev .meta { grid-column: 2; font-size: var(--gk-size-prose); color: var(--gk-say); }
+.devices .dev.gone .nm, .devices .dev.gone .meta, .devices .dev.stale .meta { opacity: 0.7; }
+.devices .tag {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--gk-r-pill);
+  border: 1.5px solid var(--gk-edge);
+  background: var(--gk-lime);
+  font: 650 var(--gk-size-prose)/1.4 var(--gk-font-body);
+  color: var(--gk-on-accent);
+}
+.devices .tag.gone { background: transparent; border-color: var(--gk-line); color: var(--gk-ink-3); }
+.devices .rename { display: flex; gap: 8px; align-items: center; }
+.devices .rename input {
+  border: 2px solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+  padding: 6px 10px;
+  font: 700 16px var(--gk-font-display);
+  background: var(--gk-paper);
+  min-width: 0;
+  width: 260px;
+  max-width: 100%;
+}
+.lockout, .sheet .blk {
+  border: 1.5px solid var(--gk-line);
+  border-radius: var(--gk-r);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: var(--gk-size-prose);
+  line-height: 1.5;
+}
+.lockout { border-color: var(--gk-edge); background: color-mix(in srgb, var(--gk-sun) 25%, transparent); }
+.lockout h4, .sheet .blk h4 { margin: 0 0 6px; font: 700 var(--gk-size-prose)/1.2 var(--gk-font-display); }
+.sheet .blk ul:not(.todo) { margin: 0; padding-left: 18px; }
+.sheet .blk p { margin: 0 0 6px; }
+.sheet .blk.now { border-color: var(--gk-edge); background: color-mix(in srgb, var(--gk-lime) 22%, transparent); }
+.sheet .blk.you { border-color: var(--gk-edge); background: color-mix(in srgb, var(--gk-ink) 16%, transparent); }
+.sheet .blk.cant { border-style: solid; }
+ul.todo { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 8px; }
+ul.todo li { display: flex; gap: 10px; align-items: center; }
+ul.todo li > a { margin-left: auto; }
+ul.todo li.done > span:not(.box) { text-decoration: line-through; opacity: 0.7; }
+ul.todo .box {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--gk-r-sm);
+  border: 2px solid var(--gk-edge);
+  display: grid;
+  place-items: center;
+  font-size: var(--gk-size-prose);
+  flex: none;
+  background: var(--gk-paper);
+  padding: 0;
+  cursor: pointer;
+}
+ul.todo li.done .box { background: var(--gk-lime); color: var(--gk-on-accent); }
+:is(#devices, .devices-tab) .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+:is(#devices, .devices-tab) .small { font-size: var(--gk-size-prose); }
+section.card ul.todo button.box:not(.link):not(.gk-chip) {
+  display: grid;
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: var(--gk-r-sm);
+  border-width: 2px;
+  box-shadow: none;
+  background: var(--gk-paper);
+  font: 700 var(--gk-size-prose)/1 var(--gk-font-body);
+  transform: none;
+}
+section.card ul.todo button.box:not(.link):not(.gk-chip):hover { background: color-mix(in srgb, var(--gk-lime) 40%, var(--gk-paper)); box-shadow: none; transform: none; }
+section.card ul.todo li.done button.box:not(.link):not(.gk-chip) { background: var(--gk-lime); color: var(--gk-on-accent); }
+
+/* ---- where a key lives ------------------------------------------------------ */
+.key-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--gk-r-pill);
+  border: 1.5px solid var(--gk-line);
+  background: transparent;
+  font: 650 var(--gk-size-prose)/1.5 var(--gk-font-body);
+  color: var(--gk-ink);
+  cursor: pointer;
+}
+.key-scope.here { border-color: var(--gk-control-edge); background: var(--gk-ink); color: var(--gk-paper); }
+.key-where { margin: 10px 0 0; }
+.key-where b { color: var(--gk-ink); }
+:is(#devices, .devices-tab) .travel-switch { margin: 12px 0 4px; align-items: flex-start; }
+:is(#devices, .devices-tab) .travel-switch small { display: block; color: var(--gk-say); font-size: var(--gk-size-prose); margin-top: 2px; }
+:is(#devices, .devices-tab) details.travels { margin: 6px 0 12px; border-top: 1.5px solid var(--gk-line); padding-top: 8px; }
+:is(#devices, .devices-tab) .travel-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+:is(#devices, .devices-tab) .travel-kinds > div { border: 1.5px solid var(--gk-line); border-radius: var(--gk-r); padding: 10px 12px; }
+:is(#devices, .devices-tab) .travel-kinds h4 { margin: 0 0 4px; font: 700 var(--gk-size-prose)/1.2 var(--gk-font-display); }
+:is(#devices, .devices-tab) .travel-kinds p { margin: 0; font-size: var(--gk-size-prose); color: var(--gk-say); }
+
+/* ---- "Same on your other devices": the quiet footer of a section ------------ */
+details.sync-footer {
+  margin: 16px -4px 0;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--gk-line);
+  font-size: var(--gk-size-prose);
+  color: var(--gk-ink-2);
+}
+details.sync-footer > summary { cursor: pointer; list-style: none; }
+details.sync-footer > summary::-webkit-details-marker { display: none; }
+details.sync-footer[open] > summary { color: var(--gk-ink); font-weight: 650; }
+.sync-pop { display: grid; margin-top: 8px; }
+.sync-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  border-top: 1.5px solid var(--gk-line);
+}
+.sync-item:first-child { border-top: 0; }
+.sync-item small { display: block; color: var(--gk-ink-3); }
+section.card .sync-item .seg { display: inline-flex; border: var(--gk-bw) solid var(--gk-control-edge); border-radius: var(--gk-r-pill); overflow: hidden; flex: none; }
+section.card .sync-item .seg button:not(.link):not(.gk-chip) {
+  min-height: 0;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--gk-paper);
+  font-size: var(--gk-size-prose);
+  transform: none;
+}
+section.card .sync-item .seg button:not(.link):not(.gk-chip) + button { border-left: var(--gk-bw) solid var(--gk-control-edge); }
+section.card .sync-item .seg button.on:not(.link):not(.gk-chip) { background: var(--gk-ink); color: var(--gk-paper); }
+
+/* The technical line behind a status: small, out of the way, copyable. */
+.status-detail {
+  margin-top: 6px;
+  font: var(--gk-size-facts)/1.4 var(--gk-font-facts);
+}
+.status-detail summary {
+  cursor: pointer;
+  color: var(--gk-ink-2);
+  width: fit-content;
+}
+.status-detail code {
+  display: block;
+  font-size: var(--gk-size-facts);
+  margin-top: 4px;
+  font-family: var(--gk-font-mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: all;
+}
+
+/* A choice that came from another device but can't work here: what's missing, and the one fix. */
+.not-here {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  background: color-mix(in srgb, var(--gk-sun, #ffd84d) 14%, var(--gk-panel));
+}
+.not-here p {
+  margin: 0 0 10px;
+}
+.not-here p:last-child {
+  margin-bottom: 0;
+}
+.not-here .gk-muted.small {
+  margin-top: 10px;
+}
+
+/* A saved key where its settings live: which one, where it's used, and the share question once. */
+.key-share {
+  margin: 14px 0;
+}
+/* Same as a card's head: the key on the left, where it lives pinned right. */
+.key-share .key-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+}
+.key-share .key-line > .key-scope-off {
+  grid-column: 1 / -1;
+}
+.key-ask {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+  background: color-mix(in srgb, var(--gk-sun) 14%, var(--gk-panel));
+}
+.key-ask p {
+  margin: 0 0 10px;
+}
+
+/* Recently removed (ui/recently-removed.css): the tile beats the card's own button look here. */
+section.card button.removed-tile:not(.link):not(.gk-chip) {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+  background: var(--gk-paper);
+  box-shadow: none;
+  cursor: pointer;
+}
+section.card button.removed-tile.on:not(.link):not(.gk-chip) {
+  outline: 3px solid var(--gk-sel);
+  outline-offset: 1px;
+}
+
+/* A key the user already has, offered for another job (TaggingOfferCard). Same shape as .not-here, in the good-news tint. */
+.ai-offer {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  background: transparent;
+}
+.ai-offer > p {
+  margin: 0 0 10px;
+}
+.ai-offer .ai-offer-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 0;
+}
+
+/* Sentences in <small> are still sentences: the prose floor. */
+small {
+  font-size: var(--gk-size-prose);
+}
+
+/* ---- the look: labels, counts, marks and chips are facts (mono, 12px); sentences are prose (15px) ---- */
+pre,
+.happened .when,
+.self-check .mark,
+.kinds .count,
+.checks .ck,
+.tag,
+.devices .tag,
+ul.todo .box,
+section.card ul.todo button.box:not(.link):not(.gk-chip),
+.key-scope,
+section.card .sync-item .seg button:not(.link):not(.gk-chip),
+.ai-lights small {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+}
+/* Where a key lives when keys can't travel yet: a quiet fact on the key's own row. */
+.key-scope-off {
+  font: 13px/1.4 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+.key-scope-off a {
+  color: var(--gk-ink);
+}
+/* Choices that pick one of a few (like radio buttons). */
+section.card .choices .choice.pick:not(.link):not(.gk-chip) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  text-align: left;
+  box-shadow: none;
+  transform: none;
+  background: var(--gk-panel);
+  color: var(--gk-ink);
+  border: var(--gk-bw) solid var(--gk-line);
+}
+section.card .choices .choice.pick::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-panel);
+}
+section.card .choices .choice.pick[aria-checked="true"]:not(.link):not(.gk-chip) { border-color: var(--gk-ink); }
+section.card .choices .choice.pick[aria-checked="true"]::before { border-color: var(--gk-ink); background: var(--gk-ink); box-shadow: inset 0 0 0 3px var(--gk-panel); }
+section.card .choices .choice.pick:disabled { cursor: default; opacity: 1; }
+section.card .choices .choice.pick:disabled .choice-title { color: var(--gk-ink-2); }
+section.card .choices .choice.pick .gk-muted { font-weight: 400; }
+/* A line that needs the person (Keeping: nobody signed in to Reddit). */
+.lead.needs-you {
+  color: var(--gk-warn);
+  font-weight: 600;
+}
+
+/* The browser's own model, offered in the AI sheet: a plain framed card, not a warning. */
+.own-model-offer {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  background: var(--gk-panel);
+}
+.own-model-offer p {
+  margin: 0;
+}
+.own-model-offer .banner-actions {
+  display: flex;
+  gap: 10px;
+}
+/* The model maker declined the picture: a fact, said in ink with its way on, never as an error. */
+.ai-refused {
+  margin: 0 0 10px;
+}

@@ -1,0 +1,1019 @@
+/*
+ * Shared components for the extension pages (library, settings, welcome,
+ * Make, popup, sidebar), in both looks: Day (The Archive) and Night (Xerox).
+ * Every class is prefixed gk- so page styles can't collide with it. Colours,
+ * type, rules and tilt come from tokens only (ui/tokens.css); no component
+ * names a font family or a colour.
+ */
+@import "./tokens.css";
+@import "./look/fonts.css";
+@import "./hovercard.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  /* Room for the scrollbar is kept, so locking scroll behind a dialog does not shift the page. */
+  scrollbar-gutter: stable;
+  font-family: var(--gk-font-prose);
+  /* The type floor, both looks: prose 15px, facts 12px, navigation 14px. */
+  font-size: var(--gk-size-prose);
+  line-height: 1.45;
+  background: var(--gk-paper);
+  color: var(--gk-ink);
+  -webkit-font-smoothing: antialiased;
+}
+html.gk-locked {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  /* Chrome injects its own body font (and 75% size) into extension pages; the look's prose wins. */
+  font-family: var(--gk-font-prose);
+  font-size: var(--gk-size-prose);
+  background: var(--gk-ground);
+  /* Plain paper by day, flat black by night (tokens). */
+  background-image: var(--gk-ground-image);
+  background-size: var(--gk-ground-size);
+  min-height: 100vh;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* Plain links thicken their underline; links styled as buttons or chips keep their own colours. */
+a:hover:not(.gk-btn, .gk-chip) {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+/* Text fields show focus as their ink edge (the accent ring is for buttons, tiles and rows). */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select):focus-visible {
+  box-shadow: var(--gk-focus-field);
+}
+h1,
+h2,
+h3,
+.gk-display,
+.gk-title {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-style: var(--gk-title-style);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  line-height: 1.12;
+}
+/* Facts: labels, status lines, counts, keys, dates, tags. Monospace, never for sentences. */
+.gk-facts {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  letter-spacing: 0.02em;
+}
+/* Prose: anything that is a sentence or longer. */
+.gk-prose {
+  font-family: var(--gk-font-prose);
+}
+::selection {
+  background: var(--gk-sel);
+  color: var(--gk-on-act);
+}
+
+/* ---- logo ---------------------------------------------------------------- */
+.gk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gk-ink);
+}
+.gk-logo svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  transition: transform var(--gk-med) var(--gk-pop);
+}
+.gk-logo:hover svg {
+  transform: rotate(-8deg);
+}
+/* Day: an italic serif title. Night: plain text in the title face. */
+.gk-wordmark {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  font-size: 19px;
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  line-height: 1;
+}
+.gk-wordmark b {
+  font-weight: inherit;
+}
+:root[data-theme="day"] .gk-wordmark {
+  font-style: italic;
+}
+:root[data-theme="night"] .gk-wordmark {
+  font-size: 18px;
+}
+
+/* ---- buttons ------------------------------------------------------------- */
+.gk-btn {
+  --bg: var(--gk-panel);
+  --fg: var(--gk-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 14px;
+  font-family: var(--gk-font-facts);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  background: var(--bg);
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform var(--gk-fast) var(--gk-out),
+    opacity var(--gk-fast);
+}
+/* Hover: the plain button fills with the ground's second shade; filled ones dim a touch. */
+.gk-btn:hover:not(:disabled) {
+  --bg: var(--gk-paper-2);
+}
+.gk-btn:is(.primary, .lime, .sun, .danger):hover:not(:disabled) {
+  opacity: 0.88;
+}
+.gk-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.gk-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.gk-btn:focus-visible {
+  box-shadow: var(--gk-focus);
+}
+/* The main action: an ink block by day, a pink block by night. */
+.gk-btn.primary,
+.gk-btn.lime,
+.gk-btn.sun {
+  --bg: var(--gk-act);
+  --fg: var(--gk-on-act);
+  border-color: var(--gk-act);
+}
+/* Stops, removes, leaves: a plain button. Its words say what it does; colour is kept for "needs you". */
+.gk-btn.danger {
+  --bg: transparent;
+}
+.gk-btn.ghost {
+  --bg: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.gk-btn.ghost:hover:not(:disabled) {
+  --bg: var(--gk-paper-2);
+}
+.gk-btn.small {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.gk-btn.icon {
+  width: 34px;
+  padding: 0;
+}
+.gk-btn .gk-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* ---- inputs -------------------------------------------------------------- */
+.gk-input,
+.gk-select,
+.gk-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+}
+.gk-input:focus-visible,
+.gk-select:focus-visible,
+.gk-textarea:focus-visible,
+.gk-input:focus,
+.gk-textarea:focus {
+  outline: none;
+  box-shadow: var(--gk-focus-field);
+}
+.gk-input::placeholder,
+.gk-textarea::placeholder {
+  color: var(--gk-ink-3);
+}
+.gk-select {
+  width: auto;
+  appearance: none;
+  padding-right: 30px;
+  font-family: var(--gk-font-facts);
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gk-ink) 50%), linear-gradient(135deg, var(--gk-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--gk-act);
+  width: 16px;
+  height: 16px;
+}
+
+/*
+ * A checkbox drawn as an ON/OFF box, the same shape in both looks:
+ * <label class="gk-switch"><input type=checkbox><span>Label</span></label>
+ * Off: an outlined box that says OFF. On: a filled block that says ON.
+ */
+.gk-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.gk-switch input {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: auto;
+  min-width: 42px;
+  height: 22px;
+  margin: 0;
+  padding: 0 6px;
+  flex: none;
+  border: var(--gk-rule) solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.gk-switch input::after {
+  content: "OFF";
+  font: 700 10.5px/1 var(--gk-font-facts);
+  letter-spacing: 0.1em;
+  color: var(--gk-ink-2);
+}
+.gk-switch input:checked {
+  background: var(--gk-act);
+  border-color: var(--gk-act);
+}
+.gk-switch input:checked::after {
+  content: "ON";
+  color: var(--gk-on-act);
+}
+.gk-switch input:focus-visible {
+  box-shadow: var(--gk-focus);
+}
+.gk-switch input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---- chips --------------------------------------------------------------- */
+.gk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  font-family: var(--gk-font-facts);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--gk-ink-2);
+  background: transparent;
+  border: 1px solid var(--gk-line);
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+}
+.gk-chip:hover {
+  color: var(--gk-ink);
+  border-color: var(--gk-control-edge);
+}
+.gk-chip:focus-visible {
+  box-shadow: var(--gk-focus);
+}
+.gk-chip.on {
+  background: var(--gk-ink);
+  border-color: var(--gk-ink);
+  color: var(--gk-paper);
+}
+/* A tag AI gave: the AI ink, and night's ✦ mark. */
+.gk-chip.ai {
+  color: var(--gk-ai);
+  border-color: color-mix(in srgb, var(--gk-ai) 45%, transparent);
+}
+.gk-chip.ai::before {
+  content: var(--gk-ai-mark);
+}
+:root[data-theme="day"] .gk-chip.ai {
+  font-family: var(--gk-font-prose);
+  font-style: italic;
+  font-size: 13px;
+}
+.gk-chip .count {
+  font-size: 11px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.gk-chip button {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-left: 2px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.gk-chip button:hover {
+  opacity: 1;
+}
+
+/* ---- cards and panels ---------------------------------------------------- */
+.gk-panel {
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-lg);
+}
+
+/* ---- keycaps ------------------------------------------------------------- */
+.gk-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  padding: 1px 6px;
+  font-family: var(--gk-font-facts);
+  font-size: max(var(--gk-size-facts), 0.82em);
+  font-weight: 600;
+  color: var(--gk-ink);
+  background: transparent;
+  border: 1px solid var(--gk-control-edge);
+  border-radius: var(--gk-r-sm);
+  white-space: nowrap;
+}
+
+/* ---- toasts -------------------------------------------------------------- */
+.gk-toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.gk-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 9px 16px;
+  font-family: var(--gk-font-prose);
+  font-weight: 500;
+  /* An ink label on the ground: dark on paper by day, a white cut-out by night. */
+  color: var(--gk-paper);
+  background: var(--gk-ink);
+  border: var(--gk-rule) solid var(--gk-ink);
+  border-radius: var(--gk-r-pill);
+  box-shadow: var(--gk-soft);
+  pointer-events: auto;
+  animation: gk-toast-in var(--gk-fast) var(--gk-out) both;
+}
+.gk-toast.ok::before,
+.gk-toast.error::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-paper);
+}
+.gk-toast.error {
+  color: var(--gk-on-warn);
+  background: var(--gk-warn);
+  border-color: var(--gk-warn);
+}
+.gk-toast.error::before {
+  background: var(--gk-on-warn);
+}
+.gk-toast-action {
+  margin: -3px -6px -3px 6px;
+  padding: 3px 10px;
+  font: 700 12px/1.4 var(--gk-font-facts);
+  letter-spacing: 0.04em;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+}
+.gk-toast-action:hover,
+.gk-toast-action:focus-visible {
+  color: var(--gk-ink);
+  background: var(--gk-paper);
+  border-color: var(--gk-paper);
+  outline: none;
+}
+.gk-toast-close {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -2px -8px -2px 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--gk-r-dot);
+  opacity: 0.7;
+  cursor: pointer;
+}
+.gk-toast-close:hover {
+  opacity: 1;
+}
+.gk-toast-close .gk-ico {
+  width: 13px;
+  height: 13px;
+}
+@keyframes gk-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.gk-unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 12px/1.3 var(--gk-font-facts);
+  color: var(--gk-warn);
+}
+.gk-unsaved::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-warn);
+}
+
+/* ---- misc ---------------------------------------------------------------- */
+.gk-leaves {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0 12px;
+  padding: 8px 10px;
+  border-radius: var(--gk-r-sm);
+  border: 1px dashed var(--gk-line);
+  font-size: var(--gk-size-prose);
+  line-height: 1.4;
+  color: var(--gk-say);
+}
+.gk-leaves > span {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  font-weight: 400;
+}
+.gk-leaves svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+.gk-leaves b {
+  color: var(--gk-ink);
+  font-weight: 700;
+}
+.gk-muted {
+  color: var(--gk-say);
+}
+.gk-eyebrow {
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gk-ink-2);
+}
+.gk-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---- menu (ui/components.tsx Menu) ---- */
+.gk-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.gk-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  min-width: 260px;
+  display: grid;
+  white-space: nowrap;
+  padding: 6px;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  box-shadow: var(--gk-soft);
+  animation: gk-menu-in var(--gk-fast) var(--gk-out);
+}
+.gk-menu.up {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+@keyframes gk-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.gk-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--gk-r-sm);
+  background: none;
+  color: var(--gk-ink);
+  font: 500 14px/1.2 var(--gk-font-prose);
+  text-align: left;
+  cursor: pointer;
+}
+.gk-menu button > span:nth-child(2) { flex: 1; }
+.gk-menu button small {
+  display: block;
+  max-width: 34ch;
+  margin-top: 2px;
+  white-space: normal;
+  font: 400 var(--gk-size-prose)/1.3 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+.gk-menu button:has(small) { align-items: flex-start; }
+.gk-menu button:hover:not(:disabled),
+.gk-menu button:focus-visible {
+  background: var(--gk-paper-2);
+  outline: none;
+}
+.gk-menu button:disabled { opacity: 0.45; cursor: default; }
+.gk-menu .gk-ico { width: 16px; height: 16px; flex: none; }
+.gk-menu hr { border: 0; border-top: 1px dashed var(--gk-line); margin: 4px 2px; }
+@media (prefers-reduced-motion: reduce) { .gk-menu { animation: none; } }
+.gk-menu-head { padding: 6px 10px 4px; font: 700 11px/1.2 var(--gk-font-facts); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gk-ink-2); }
+.setup-ring { gap: 6px; }
+.setup-ring svg { flex: none; }
+.gk-shortcut-unset { padding: 0; border: 0; background: none; font: inherit; font-weight: 650; color: inherit; text-decoration: underline wavy var(--gk-warn); text-underline-offset: 3px; cursor: pointer; }
+
+/* The sync line (ui/SyncLine.tsx): where this library syncs, the same everywhere. */
+.gk-syncline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 9px 3px 7px;
+  font: 12px/1.3 var(--gk-font-facts);
+  color: var(--gk-say);
+  white-space: nowrap;
+  background: none;
+  border: var(--gk-rule) solid transparent;
+  border-radius: var(--gk-r-pill);
+  cursor: pointer;
+}
+.gk-syncline:hover,
+.gk-syncline:focus-visible {
+  color: var(--gk-ink);
+  background: var(--gk-paper);
+  border-color: var(--gk-edge);
+  outline: none;
+}
+.gk-syncline b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 650;
+  color: var(--gk-ink);
+}
+.gk-syncdot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-ink-3);
+}
+.gk-syncdot.on { background: var(--gk-ok); }
+:root[data-theme="night"] .gk-syncdot.on { background: var(--gk-ink); }
+.gk-syncdot.warn { background: var(--gk-warn); }
+
+/* An inline confirm for anything that leaves, stops or removes: what stays, what goes, two buttons. */
+.confirm-line {
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  flex-basis: 100%;
+  padding: 10px;
+  border: var(--gk-rule) solid var(--gk-warn);
+  border-radius: var(--gk-r-sm);
+  background: transparent;
+}
+.confirm-line .row {
+  display: flex;
+  gap: 8px;
+}
+.confirm-line .stays {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+.confirm-line .stays dt { font-weight: 700; }
+.confirm-line .stays dd { margin: 0; color: var(--gk-say); }
+.confirm-line .check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--gk-ink-2);
+}
+.confirm-line .check input { margin-top: 3px; accent-color: var(--gk-act); }
+
+/* ==== the look's own components (Day: The Archive, Night: Xerox) ========== */
+
+/* ---- sheet: one per feature, from the right ---------------------------- */
+.gk-sheet-backdrop,
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--gk-paper) 70%, transparent);
+  animation: gk-fade-in var(--gk-fast) both;
+}
+.gk-sheet,
+.sheet {
+  width: min(560px, 100vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: 18px 26px 40px;
+  background: var(--gk-panel);
+  border-left: var(--gk-rule) solid var(--gk-edge);
+  box-shadow: var(--gk-soft);
+  /* Day: slides. Night: cuts in, no easing. */
+  animation: gk-sheet-in var(--gk-fast) var(--gk-out) both;
+}
+:root[data-theme="night"] :is(.gk-sheet, .sheet) {
+  animation-timing-function: steps(1, end);
+}
+.gk-sheet:focus,
+.sheet:focus {
+  outline: none;
+}
+@keyframes gk-sheet-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes gk-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- row with a status line (Control Center, sheets) ------------------- */
+/* <div class="gk-row"><span class="gk-row-title">Sync</span><span class="gk-row-line">3 devices</span><span class="gk-row-ctl">…</span></div> */
+.gk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  padding: 11px 0;
+  border-top: var(--gk-rule) solid var(--gk-edge);
+  color: inherit;
+  text-decoration: none;
+}
+.gk-row:last-child {
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.gk-row-title {
+  font-family: var(--gk-font-title);
+  font-weight: var(--gk-title-weight);
+  letter-spacing: var(--gk-title-spacing);
+  text-transform: var(--gk-title-case);
+  font-size: 17px;
+  line-height: 1.15;
+}
+.gk-row-line {
+  grid-column: 1;
+  font: 13px/1.4 var(--gk-font-prose);
+  color: var(--gk-say);
+}
+/* Inside a status line: the fact in the facts face, the clause in prose, same size. */
+.gk-fact {
+  font-family: var(--gk-font-facts);
+}
+.gk-say {
+  font-family: var(--gk-font-prose);
+}
+.gk-row-ctl {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.gk-row.needs .gk-row-title,
+.gk-row.needs .gk-row-line {
+  color: var(--gk-warn);
+}
+.gk-row.ai .gk-row-line {
+  color: var(--gk-ai);
+}
+:root[data-theme="day"] .gk-row.ai .gk-row-line {
+  font-family: var(--gk-font-prose);
+  font-style: italic;
+  font-size: 13.5px;
+}
+a.gk-row:hover .gk-row-title,
+button.gk-row:hover .gk-row-title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--gk-rule);
+  text-underline-offset: 3px;
+}
+button.gk-row {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  cursor: pointer;
+}
+.gk-row:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+
+/* ---- status pill: the one door to the Control Center -------------------- */
+.gk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  font: 600 12px/1.3 var(--gk-font-facts);
+  color: var(--gk-ink);
+  white-space: nowrap;
+  background: transparent;
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r-pill);
+  text-decoration: none;
+  cursor: pointer;
+}
+.gk-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: var(--gk-r-dot);
+  background: var(--gk-ok);
+}
+:root[data-theme="night"] .gk-pill::before {
+  background: var(--gk-ink);
+}
+.gk-pill.needs {
+  color: var(--gk-warn);
+  border-color: var(--gk-warn);
+}
+.gk-pill.needs::before {
+  background: var(--gk-warn);
+}
+.gk-pill.off::before {
+  background: transparent;
+  border: 1px solid var(--gk-ink-3);
+}
+.gk-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+
+/* ---- tabs ---------------------------------------------------------------- */
+.gk-tabs {
+  display: flex;
+  gap: 18px;
+  margin: 0 0 10px;
+  border-bottom: var(--gk-rule) solid var(--gk-edge);
+}
+.gk-tabs button {
+  padding: 7px 0;
+  margin-bottom: calc(var(--gk-rule) * -1);
+  font: 600 13px/1.2 var(--gk-font-facts);
+  color: var(--gk-ink-3);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+.gk-tabs button:hover {
+  color: var(--gk-ink);
+}
+.gk-tabs button[aria-selected="true"] {
+  color: var(--gk-ink);
+  border-bottom-color: var(--gk-sel);
+}
+.gk-tabs button:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+
+/* ---- stamp: the mark of a moment (KEPT), once per screen at most -------- */
+/* Day: a red rubber stamp, double rule. Night: a white cut-out label. */
+.gk-stamp {
+  display: inline-block;
+  padding: 5px 9px;
+  font: 700 13px/1 var(--gk-font-facts);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gk-mark);
+  border: 3px double var(--gk-mark);
+  transform: rotate(var(--gk-stamp-tilt));
+  animation: gk-stamp var(--gk-fast) var(--gk-out) both;
+}
+:root[data-theme="night"] .gk-stamp {
+  border: 1px solid var(--gk-mark);
+}
+/* One press, no bounce. */
+@keyframes gk-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(var(--gk-stamp-tilt)) scale(1.12);
+  }
+}
+
+/* ---- catalogue card: the frame around a picture -------------------------- */
+/*
+ * Day: a catalogue card (1px rule, a paper mat around the picture, the
+ * accession number in the corner). Night: a photocopy taped down, a degree
+ * off straight (never under the pointer or focus). The picture inside keeps
+ * its real colours: nothing here filters or blends it.
+ */
+.gk-card {
+  position: relative;
+  display: block;
+  padding: 4px;
+  color: inherit;
+  background: var(--gk-panel);
+  border: var(--gk-rule) solid var(--gk-edge);
+  border-radius: var(--gk-r);
+  transform: rotate(var(--gk-card-tilt, 0deg));
+  transition: transform var(--gk-fast) var(--gk-out);
+}
+:root[data-theme="night"] .gk-card {
+  padding: 0;
+}
+.gk-card:nth-child(odd) {
+  --gk-card-tilt: calc(var(--gk-tilt) * -1);
+}
+.gk-card:nth-child(even) {
+  --gk-card-tilt: calc(var(--gk-tilt) * 0.7);
+}
+.gk-card:hover,
+.gk-card:focus-within,
+.gk-card:focus-visible {
+  --gk-card-tilt: 0deg;
+}
+.gk-card.sel {
+  box-shadow: 0 0 0 3px var(--gk-paper), 0 0 0 5px var(--gk-sel);
+}
+.gk-card:focus-visible {
+  outline: none;
+  box-shadow: var(--gk-focus);
+}
+.gk-card > img,
+.gk-card > video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gk-card-no {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 5px;
+  font: 500 10px/1 var(--gk-font-facts);
+  color: var(--gk-ink);
+  background: var(--gk-panel);
+}
+/* Accession numbers are a day thing. */
+:root[data-theme="night"] .gk-card-no {
+  display: none;
+}
+
+/* ---- alert: something needs you ------------------------------------------ */
+.gk-alert {
+  padding: 10px 12px;
+  border: var(--gk-rule) solid var(--gk-warn);
+  border-radius: var(--gk-r);
+}
+.gk-alert > :is(b, strong, h3, .gk-title):first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gk-warn);
+}
+
+/* ---- AI ink --------------------------------------------------------------- */
+.gk-ai {
+  color: var(--gk-ai);
+}
+.gk-ai::before {
+  content: var(--gk-ai-mark);
+}
+:root[data-theme="day"] .gk-ai {
+  font-family: var(--gk-font-prose);
+  font-style: italic;
+}
+.gk-row-open {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.gk-row .gk-row-open:focus-visible {
+  box-shadow: var(--gk-focus);
+}
+.gk-row .gk-row-open:hover .gk-row-title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--gk-rule);
+  text-underline-offset: 3px;
+}
+
+/* ---- a page opened in a Firefox private window (ui/PrivateWindow.tsx) ---- */
+.gk-private {
+  max-width: 34rem;
+  margin: 12vh auto 0;
+  padding: 0 24px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  font-size: var(--gk-size-prose);
+}
+.gk-private.compact {
+  margin: 0;
+  padding: 16px;
+  max-width: none;
+}
+.gk-private.compact .gk-title {
+  font-size: 20px;
+}

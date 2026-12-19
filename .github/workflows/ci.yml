@@ -1,0 +1,95 @@
+name: CI
+
+# Every push, every pull request, once a day on main, and by hand.
+#
+# A public repository runs everything on GitHub's machines: typecheck, unit
+# tests and both builds (`pnpm check`) on every push and pull request, plus
+# the store packages on main, a release line, the daily run and runs by hand.
+# A self-hosted runner is never used there, whatever the repository's
+# variables say (on a public repository anyone's pull request could run code
+# on it).
+#
+# A private repository may name a self-hosted runner in the variable
+# CI_RUNNER: it then runs a test tier with the browser checks on every push.
+# Without one, only pushes to a release line, the daily run and runs by hand
+# run, to spare the private repository's Actions minutes.
+on:
+  push:
+    branches: ["**"]
+    tags-ignore: ["**"]
+  pull_request:
+  # Scheduled runs check the default branch, main.
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Tier on a self-hosted runner (GitHub's machines run pnpm check)"
+        type: choice
+        options: [land, land --all, full]
+        default: land --all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push to a branch cancels the run of the one before. On main and
+  # the lines a running run finishes (each checks everything); a newer push
+  # still replaces one that is only waiting.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/release/') }}
+
+jobs:
+  check:
+    if: ${{ !github.event.repository.private || (github.event_name != 'push' && github.event_name != 'pull_request') || vars.CI_RUNNER != '' || startsWith(github.ref, 'refs/heads/release/') }}
+    # Only a private repository can pick a self-hosted runner.
+    runs-on: ${{ (github.event.repository.private && vars.CI_RUNNER) || 'ubuntu-latest' }}
+    timeout-minutes: ${{ (github.event.repository.private && vars.CI_RUNNER) && 45 || 20 }}
+    env:
+      # The real-Firefox checks need a desktop session; they stay a step by hand (pnpm e2e:firefox).
+      FIREFOX: /nonexistent
+    steps:
+      # Whole history: the tiers find where a branch left main or its line.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          # A self-hosted runner keeps its own pnpm store between runs.
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
+      - run: pnpm install --frozen-lockfile
+
+      # GitHub's machines: typecheck, unit tests, both builds of the public edition.
+      - if: runner.environment == 'github-hosted'
+        run: pnpm check
+
+      # A self-hosted runner: a tier, with the browser checks.
+      - if: runner.environment == 'self-hosted'
+        run: pnpm exec playwright install chromium
+      - if: runner.environment == 'self-hosted'
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          PICKED: ${{ inputs.tier }}
+        run: |
+          case "$EVENT:$REF" in
+            workflow_dispatch:*) tier="$PICKED" ;;
+            schedule:*) tier="full" ;;
+            push:refs/heads/main | push:refs/heads/release/*) tier="land --all" ;;
+            *) tier="land" ;;
+          esac
+          case "$tier" in "land" | "land --all" | "full") ;; *) echo "::error::Unknown tier: $tier"; exit 1 ;; esac
+          echo "pnpm $tier"
+          read -ra words <<< "$tier"
+          pnpm "${words[@]}"
+
+      # The store packages, checked against the store texts, rebuilt from their
+      # sources zip (a second install, from the pnpm store or the network).
+      - if: (github.event_name != 'push' && github.event_name != 'pull_request') || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')
+        run: |
+          pnpm --filter @gonnakeepthis/extension zip
+          pnpm --filter @gonnakeepthis/extension zip:firefox
+          pnpm store:verify
+          pnpm store:rebuild

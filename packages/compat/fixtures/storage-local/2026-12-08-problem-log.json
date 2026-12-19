@@ -1,0 +1,7 @@
+{
+  "gonnakeepthis:problems": [
+    { "at": "2026-12-07T23:38:00.000Z", "where": "picker", "site": "WhatsApp", "text": "send on whatsapp: no reply box", "n": 1 },
+    { "at": "2026-12-07T21:02:00.000Z", "where": "folder", "text": "write failed: NotAllowedError", "n": 3 },
+    { "at": "2026-12-05T10:15:00.000Z", "where": "background", "text": "TypeError: x is undefined (background.js)", "n": 1 }
+  ]
+}

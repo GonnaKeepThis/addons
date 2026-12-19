@@ -1,0 +1,28 @@
+{
+  "format": "gonnakeepthis-settings",
+  "version": 1,
+  "entries": {
+    "saving.store": {
+      "v": "link",
+      "at": "2026-12-03T10:00:00.000Z",
+      "by": "Firefox on Mac"
+    },
+    "overlay.hidden.bluesky": {
+      "v": true,
+      "at": "2026-12-03T10:01:00.000Z",
+      "by": "Chrome on Mac"
+    },
+    "shortcut.open-picker@firefox/mac": {
+      "v": "Ctrl+Shift+Space",
+      "at": "2026-12-03T10:02:00.000Z"
+    },
+    "secret.ai.gemini": {
+      "at": "2026-12-03T10:03:00.000Z",
+      "gone": true
+    },
+    "ai.edit.prefer": {
+      "v": "gemini",
+      "at": "1970-01-01T00:00:00.000Z"
+    }
+  }
+}

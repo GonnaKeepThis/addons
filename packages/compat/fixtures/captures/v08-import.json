@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 8,
+  "id": "fx-import",
+  "contentHash": "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77",
+  "createdAt": "2026-11-27T12:30:00.000Z",
+  "updatedAt": "2026-11-27T12:30:00.000Z",
+  "media": {
+    "mimeType": "image/png",
+    "byteSize": 70,
+    "width": 1,
+    "height": 1,
+    "animated": false,
+    "stored": "file"
+  },
+  "source": {
+    "site": "import",
+    "permalink": "file:///Memes/reactions/nope.png",
+    "originalMediaUrl": "file:///Memes/reactions/nope.png",
+    "community": "Memes/reactions",
+    "nsfw": false
+  },
+  "context": {
+    "postTitle": "nope",
+    "replies": []
+  },
+  "sightings": [],
+  "user": {
+    "tags": [
+      "reactions"
+    ],
+    "favourite": false
+  },
+  "usage": {
+    "count": 1,
+    "lastUsedAt": "2026-11-28T09:15:00.000Z",
+    "recent": []
+  }
+}

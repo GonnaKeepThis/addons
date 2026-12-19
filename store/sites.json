@@ -1,0 +1,32 @@
+{
+  "$comment": "Written by pnpm store:sites from apps/extension/lib/site-list.ts. Do not edit.",
+  "always": [
+    "Reddit"
+  ],
+  "keepOptIn": [
+    "Bluesky",
+    "Discord"
+  ],
+  "pickerShortcutFirefox": [
+    "X",
+    "WhatsApp Web",
+    "Slack",
+    "Telegram Web",
+    "GitHub"
+  ],
+  "sendingChecked": [
+    "Reddit",
+    "Discord",
+    "WhatsApp Web"
+  ],
+  "named": [
+    "Reddit",
+    "Bluesky",
+    "Discord",
+    "X",
+    "WhatsApp Web",
+    "Slack",
+    "Telegram Web",
+    "GitHub"
+  ]
+}

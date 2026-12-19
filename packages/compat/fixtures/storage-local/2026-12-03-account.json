@@ -1,0 +1,27 @@
+{
+  "gonnakeepthis:remote-storage": {
+    "enabled": true,
+    "preset": "account",
+    "endpoint": "",
+    "region": "auto",
+    "bucket": "",
+    "prefix": "gonnakeepthis/",
+    "pathStyle": true,
+    "accessKeyId": "",
+    "secretAccessKey": "",
+    "autoSyncMinutes": 15,
+    "settingsSync": false,
+    "encrypt": true,
+    "masterKey": "bWFzdGVyLWtleS1maXh0dXJlLW1hc3Rlci1rZXktZml4",
+    "account": { "baseUrl": "https://cloud.example", "email": "someone@example.com", "token": "token-fixture", "spaceId": "space-fixture" }
+  },
+  "gonnakeepthis:folder": { "enabled": true, "folder": "GonnaKeepThis", "deleteOnUnkeep": true, "place": "directory", "directoryName": "Reactions" },
+  "aiSettings": {
+    "provider": "gemini",
+    "anthropic": { "apiKey": "", "model": "claude-haiku-4-5" },
+    "openaiCompatible": { "preset": "openai", "baseUrl": "https://api.openai.com/v1", "apiKey": "sk-openai-fixture", "model": "gpt-4.1-mini", "jsonMode": "object" },
+    "gemini": { "model": "gemini-flash-latest" },
+    "autoEnrich": true
+  },
+  "aiEditSettings": { "gemini": { "apiKey": "AQ.gemini-fixture" }, "fal": { "apiKey": "fal-fixture" }, "prefer": "fal" }
+}

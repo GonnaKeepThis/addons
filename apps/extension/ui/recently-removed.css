@@ -1,0 +1,75 @@
+/* Recently removed (ui/RecentlyRemoved.tsx): what left the library, kept 30 days. Shared by the library and the Control Center. */
+.removed-group h3 {
+  margin: 16px 0 8px;
+  font-family: var(--gk-font-facts);
+  font-size: var(--gk-size-facts);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gk-ink-2);
+}
+.removed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.removed-grid button.removed-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: var(--gk-bw) solid var(--gk-control-edge);
+  border-radius: var(--gk-r);
+  background: var(--gk-paper);
+  box-shadow: none;
+  cursor: pointer;
+}
+.removed-grid button.removed-tile.on {
+  outline: 3px solid var(--gk-sel);
+  outline-offset: 1px;
+}
+.removed-tile img,
+.removed-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Rounded here instead of overflow: hidden on the tile (see lib/layout-guard.test.ts). */
+  border-radius: calc(var(--gk-r) - var(--gk-bw));
+}
+.removed-name {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 6px;
+  font-size: var(--gk-size-prose);
+}
+.removed-tile .tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: var(--gk-bw) solid var(--gk-edge);
+  border-radius: var(--gk-r-sm);
+  background: var(--gk-lime);
+  font-weight: 900;
+  color: var(--gk-on-accent);
+}
+.removed-foot .row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.removed-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+.removed-failed {
+  color: var(--gk-warn);
+  font-weight: 600;
+}

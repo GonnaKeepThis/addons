@@ -1,0 +1,521 @@
+[
+ {
+  "kind": "Listing",
+  "data": {
+   "after": null,
+   "dist": 1,
+   "modhash": "",
+   "geo_filter": "",
+   "children": [
+    {
+     "kind": "t3",
+     "data": {
+      "approved_at_utc": null,
+      "subreddit": "gifs",
+      "selftext": "",
+      "user_reports": [],
+      "saved": false,
+      "mod_reason_title": null,
+      "gilded": 0,
+      "clicked": false,
+      "title": "Y’all asked for it",
+      "link_flair_richtext": [],
+      "subreddit_name_prefixed": "r/gifs",
+      "hidden": false,
+      "pwls": 7,
+      "link_flair_css_class": null,
+      "downs": 0,
+      "thumbnail_height": 93,
+      "top_awarded_type": null,
+      "hide_score": false,
+      "name": "t3_1y4rgbg",
+      "quarantine": false,
+      "link_flair_text_color": "dark",
+      "upvote_ratio": 0.92,
+      "author_flair_background_color": null,
+      "subreddit_type": "public",
+      "ups": 5035,
+      "total_awards_received": 0,
+      "media_embed": {},
+      "thumbnail_width": 140,
+      "author_flair_template_id": null,
+      "is_original_content": false,
+      "author_fullname": "t2_redacted",
+      "secure_media": null,
+      "is_reddit_media_domain": true,
+      "is_meta": false,
+      "category": null,
+      "secure_media_embed": {},
+      "link_flair_text": null,
+      "can_mod_post": false,
+      "score": 5035,
+      "approved_by": null,
+      "is_created_from_ads_ui": false,
+      "author_premium": false,
+      "thumbnail": "https://preview.redd.it/5h9y0fyi4n3i1.gif?frame=1&width=140&height=93&auto=webp&s=33aebae6056e114b26b4da6b794f3aa35fe130ca",
+      "edited": false,
+      "author_flair_css_class": null,
+      "author_flair_richtext": [],
+      "gildings": {},
+      "post_hint": "image",
+      "content_categories": null,
+      "is_self": false,
+      "mod_note": null,
+      "created": 1795560935,
+      "link_flair_type": "text",
+      "wls": 7,
+      "removed_by_category": null,
+      "banned_by": null,
+      "author_flair_type": "text",
+      "domain": "i.redd.it",
+      "allow_live_comments": false,
+      "selftext_html": null,
+      "likes": null,
+      "suggested_sort": null,
+      "banned_at_utc": null,
+      "url_overridden_by_dest": "https://i.redd.it/5h9y0fyi4n3i1.gif",
+      "view_count": null,
+      "archived": false,
+      "no_follow": false,
+      "is_crosspostable": true,
+      "pinned": false,
+      "over_18": false,
+      "preview": {
+       "images": [
+        {
+         "source": {
+          "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?format=png8&s=829922fdba88ba644ef4504020158265d01554ea",
+          "width": 720,
+          "height": 480
+         },
+         "resolutions": [
+          {
+           "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=108&crop=smart&format=png8&s=d189bf5e6af2244de083bd1e3aa54dfda85342a0",
+           "width": 108,
+           "height": 72
+          },
+          {
+           "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=216&crop=smart&format=png8&s=6cc3b3da7d30ddddeecd84a80a57ddd84b0153af",
+           "width": 216,
+           "height": 144
+          },
+          {
+           "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=320&crop=smart&format=png8&s=a59bd3ba836c0dd0b3a7b9d42ac9ccfe3a83da5f",
+           "width": 320,
+           "height": 213
+          },
+          {
+           "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=640&crop=smart&format=png8&s=ea22028adbb2537413bce6c494a1425296539925",
+           "width": 640,
+           "height": 426
+          }
+         ],
+         "variants": {
+          "gif": {
+           "source": {
+            "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?s=4bbb134293dd760f967bc4cb79b817f93bce3534",
+            "width": 720,
+            "height": 480
+           },
+           "resolutions": [
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=108&crop=smart&s=95bbf68bfe3704fe99ad3b522df70d212a98c8e4",
+             "width": 108,
+             "height": 72
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=216&crop=smart&s=31e0b13d24f57d7ea15cb834d8c2c994f2d21706",
+             "width": 216,
+             "height": 144
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=320&crop=smart&s=bfdce755c15d21d0067776906d4014cc1e3c0bed",
+             "width": 320,
+             "height": 213
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=640&crop=smart&s=4da4bddd028b61bd1f2dee3bd70c017d96c0448c",
+             "width": 640,
+             "height": 426
+            }
+           ]
+          },
+          "mp4": {
+           "source": {
+            "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?format=mp4&s=55c22574e3318da904add6099bb4221297f88e78",
+            "width": 720,
+            "height": 480
+           },
+           "resolutions": [
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=108&format=mp4&s=1357e2db729d41272b3722b750e7cc4e5230a06d",
+             "width": 108,
+             "height": 72
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=216&format=mp4&s=d2a23a574263c73b534678e73f4dcb8bc9184564",
+             "width": 216,
+             "height": 144
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=320&format=mp4&s=de56c3113b61991635a3e99ac30d2eef2710e762",
+             "width": 320,
+             "height": 213
+            },
+            {
+             "url": "https://preview.redd.it/5h9y0fyi4n3i1.gif?width=640&format=mp4&s=06d26df91cd007196239044e9d6ed3b5f668b4a9",
+             "width": 640,
+             "height": 426
+            }
+           ]
+          }
+         },
+         "id": "5h9y0fyi4n3i1"
+        }
+       ],
+       "enabled": true
+      },
+      "all_awardings": [],
+      "awarders": [],
+      "media_only": false,
+      "can_gild": false,
+      "spoiler": false,
+      "locked": false,
+      "author_flair_text": null,
+      "treatment_tags": [],
+      "visited": false,
+      "removed_by": null,
+      "num_reports": null,
+      "distinguished": null,
+      "subreddit_id": "t5_2qt55",
+      "author_is_blocked": false,
+      "mod_reason_by": null,
+      "removal_reason": null,
+      "link_flair_background_color": "",
+      "id": "1y4rgbg",
+      "is_robot_indexable": true,
+      "num_duplicates": 0,
+      "report_reasons": null,
+      "author": "user1",
+      "discussion_type": null,
+      "num_comments": 95,
+      "send_replies": true,
+      "media": null,
+      "contest_mode": false,
+      "author_patreon_flair": false,
+      "author_flair_text_color": null,
+      "permalink": "/r/gifs/comments/1y4rgbg/yall_asked_for_it/",
+      "stickied": false,
+      "url": "https://i.redd.it/5h9y0fyi4n3i1.gif",
+      "subreddit_subscribers": 21515193,
+      "created_utc": 1795560935,
+      "num_crossposts": 0,
+      "mod_reports": [],
+      "is_video": false
+     }
+    }
+   ],
+   "before": null
+  }
+ },
+ {
+  "kind": "Listing",
+  "data": {
+   "after": null,
+   "dist": null,
+   "modhash": "",
+   "geo_filter": "",
+   "children": [
+    {
+     "kind": "t1",
+     "data": {
+      "subreddit_id": "t5_2qt55",
+      "approved_at_utc": null,
+      "author_is_blocked": false,
+      "comment_type": null,
+      "awarders": [],
+      "mod_reason_by": null,
+      "banned_by": null,
+      "author_flair_type": "text",
+      "total_awards_received": 0,
+      "subreddit": "gifs",
+      "author_flair_template_id": null,
+      "likes": null,
+      "replies": {
+       "kind": "Listing",
+       "data": {
+        "after": null,
+        "dist": null,
+        "modhash": "",
+        "geo_filter": "",
+        "children": [
+         {
+          "kind": "t1",
+          "data": {
+           "subreddit_id": "t5_2qt55",
+           "approved_at_utc": null,
+           "author_is_blocked": false,
+           "comment_type": null,
+           "awarders": [],
+           "mod_reason_by": null,
+           "banned_by": null,
+           "author_flair_type": "text",
+           "total_awards_received": 0,
+           "subreddit": "gifs",
+           "author_flair_template_id": null,
+           "likes": null,
+           "replies": {
+            "kind": "Listing",
+            "data": {
+             "after": null,
+             "dist": null,
+             "modhash": "",
+             "geo_filter": "",
+             "children": [
+              {
+               "kind": "t1",
+               "data": {
+                "subreddit_id": "t5_2qt55",
+                "approved_at_utc": null,
+                "author_is_blocked": false,
+                "comment_type": null,
+                "awarders": [],
+                "mod_reason_by": null,
+                "banned_by": null,
+                "author_flair_type": "text",
+                "total_awards_received": 0,
+                "subreddit": "gifs",
+                "author_flair_template_id": null,
+                "likes": null,
+                "replies": "",
+                "user_reports": [],
+                "saved": false,
+                "id": "19t6lku11nov9",
+                "banned_at_utc": null,
+                "mod_reason_title": null,
+                "gilded": 0,
+                "archived": false,
+                "collapsed_reason_code": null,
+                "no_follow": false,
+                "author": "user2",
+                "can_mod_post": false,
+                "send_replies": true,
+                "parent_id": "t1_19t5ukj5edsbo",
+                "score": 4,
+                "author_fullname": "t2_redacted",
+                "removal_reason": null,
+                "approved_by": null,
+                "mod_note": null,
+                "all_awardings": [],
+                "body": "Thank you",
+                "edited": false,
+                "top_awarded_type": null,
+                "downs": 0,
+                "author_flair_css_class": null,
+                "name": "t1_19t6lku11nov9",
+                "is_submitter": false,
+                "collapsed": false,
+                "author_flair_richtext": [],
+                "author_patreon_flair": false,
+                "body_html": "<div class=\"md\"><p>Thank you</p>\n</div>",
+                "gildings": {},
+                "collapsed_reason": null,
+                "distinguished": null,
+                "associated_award": null,
+                "stickied": false,
+                "author_premium": false,
+                "can_gild": false,
+                "link_id": "t3_1y4rgbg",
+                "unrepliable_reason": null,
+                "author_flair_text_color": null,
+                "score_hidden": false,
+                "permalink": "/r/gifs/comments/1y4rgbg/yall_asked_for_it/19t6lku11nov9/",
+                "subreddit_type": "public",
+                "locked": false,
+                "report_reasons": null,
+                "created": 1795634876,
+                "author_flair_text": null,
+                "treatment_tags": [],
+                "created_utc": 1795634876,
+                "subreddit_name_prefixed": "r/gifs",
+                "controversiality": 0,
+                "depth": 2,
+                "author_flair_background_color": null,
+                "collapsed_because_crowd_control": null,
+                "mod_reports": [],
+                "num_reports": null,
+                "ups": 4
+               }
+              }
+             ],
+             "before": null
+            }
+           },
+           "user_reports": [],
+           "saved": false,
+           "id": "19t5ukj5edsbo",
+           "banned_at_utc": null,
+           "mod_reason_title": null,
+           "gilded": 0,
+           "archived": false,
+           "collapsed_reason_code": null,
+           "no_follow": false,
+           "author": "user3",
+           "can_mod_post": false,
+           "created_utc": 1795598544,
+           "send_replies": true,
+           "parent_id": "t1_19t56mnwozsf7",
+           "score": 7,
+           "author_fullname": "t2_redacted",
+           "removal_reason": null,
+           "approved_by": null,
+           "mod_note": null,
+           "all_awardings": [],
+           "body": "https://i.redd.it/j5ztppmc8q3i1.gif\n\n",
+           "edited": false,
+           "top_awarded_type": null,
+           "author_flair_css_class": null,
+           "name": "t1_19t5ukj5edsbo",
+           "is_submitter": false,
+           "downs": 0,
+           "author_flair_richtext": [],
+           "author_patreon_flair": false,
+           "body_html": "<div class=\"md\"><p><a href=\"https://i.redd.it/j5ztppmc8q3i1.gif\">https://i.redd.it/j5ztppmc8q3i1.gif</a></p>\n</div>",
+           "gildings": {},
+           "collapsed_reason": null,
+           "distinguished": null,
+           "associated_award": null,
+           "stickied": false,
+           "author_premium": false,
+           "can_gild": false,
+           "link_id": "t3_1y4rgbg",
+           "unrepliable_reason": null,
+           "author_flair_text_color": "dark",
+           "score_hidden": false,
+           "permalink": "/r/gifs/comments/1y4rgbg/yall_asked_for_it/19t5ukj5edsbo/",
+           "subreddit_type": "public",
+           "locked": false,
+           "report_reasons": null,
+           "created": 1795598544,
+           "media_metadata": {
+            "j5ztppmc8q3i1": {
+             "status": "valid",
+             "e": "AnimatedImage",
+             "m": "image/gif",
+             "p": [
+              {
+               "y": 72,
+               "x": 108,
+               "u": "https://preview.redd.it/j5ztppmc8q3i1.gif?width=108&crop=smart&format=png8&s=45cd91427dcb936bc848bb086f190699ca463cd7"
+              },
+              {
+               "y": 144,
+               "x": 216,
+               "u": "https://preview.redd.it/j5ztppmc8q3i1.gif?width=216&crop=smart&format=png8&s=54e70c2a44edc5a5706b38048c0e2febe32c21dc"
+              },
+              {
+               "y": 213,
+               "x": 320,
+               "u": "https://preview.redd.it/j5ztppmc8q3i1.gif?width=320&crop=smart&format=png8&s=feb0f9a0b871f561b7d163e3e2eab206373b7c54"
+              },
+              {
+               "y": 426,
+               "x": 640,
+               "u": "https://preview.redd.it/j5ztppmc8q3i1.gif?width=640&crop=smart&format=png8&s=cf4e8a2d658b37d518eaf96c6cd55f87dd5d6915"
+              }
+             ],
+             "s": {
+              "y": 480,
+              "gif": "https://i.redd.it/j5ztppmc8q3i1.gif",
+              "mp4": "https://preview.redd.it/j5ztppmc8q3i1.gif?format=mp4&s=2949e2e5ef6864b3856abd3269755ca6c93bf102",
+              "x": 720
+             },
+             "id": "j5ztppmc8q3i1"
+            }
+           },
+           "author_flair_text": null,
+           "treatment_tags": [],
+           "collapsed": false,
+           "subreddit_name_prefixed": "r/gifs",
+           "controversiality": 0,
+           "depth": 1,
+           "author_flair_background_color": "",
+           "collapsed_because_crowd_control": null,
+           "mod_reports": [],
+           "num_reports": null,
+           "ups": 7
+          }
+         }
+        ],
+        "before": null
+       }
+      },
+      "user_reports": [],
+      "saved": false,
+      "id": "19t56mnwozsf7",
+      "banned_at_utc": null,
+      "mod_reason_title": null,
+      "gilded": 0,
+      "archived": false,
+      "collapsed_reason_code": null,
+      "no_follow": false,
+      "author": "user2",
+      "can_mod_post": false,
+      "created_utc": 1795566339,
+      "send_replies": true,
+      "parent_id": "t3_1y4rgbg",
+      "score": 22,
+      "author_fullname": "t2_redacted",
+      "approved_by": null,
+      "mod_note": null,
+      "all_awardings": [],
+      "collapsed": false,
+      "body": "But why can't I download gifs from reddit any more\n\n![gif](giphy|Y48KvUnP7r7aIfugnO)",
+      "edited": false,
+      "top_awarded_type": null,
+      "author_flair_css_class": null,
+      "name": "t1_19t56mnwozsf7",
+      "is_submitter": false,
+      "downs": 0,
+      "author_flair_richtext": [],
+      "author_patreon_flair": false,
+      "body_html": "<div class=\"md\"><p>But why can&#39;t I download gifs from reddit any more</p>\n\n<p><a href=\"https://giphy.com/gifs/Y48KvUnP7r7aIfugnO\" target=\"_blank\">https://giphy.com/gifs/Y48KvUnP7r7aIfugnO</a></p>\n</div>",
+      "removal_reason": null,
+      "collapsed_reason": null,
+      "distinguished": null,
+      "associated_award": null,
+      "stickied": false,
+      "author_premium": false,
+      "can_gild": false,
+      "gildings": {},
+      "unrepliable_reason": null,
+      "author_flair_text_color": null,
+      "score_hidden": false,
+      "permalink": "/r/gifs/comments/1y4rgbg/yall_asked_for_it/19t56mnwozsf7/",
+      "subreddit_type": "public",
+      "locked": false,
+      "report_reasons": null,
+      "created": 1795566339,
+      "media_metadata": {
+       "giphy|Y48KvUnP7r7aIfugnO": {
+        "status": "invalid"
+       }
+      },
+      "author_flair_text": null,
+      "treatment_tags": [],
+      "link_id": "t3_1y4rgbg",
+      "subreddit_name_prefixed": "r/gifs",
+      "controversiality": 0,
+      "depth": 0,
+      "author_flair_background_color": null,
+      "collapsed_because_crowd_control": null,
+      "mod_reports": [],
+      "num_reports": null,
+      "ups": 22
+     }
+    }
+   ],
+   "before": null
+  }
+ }
+]

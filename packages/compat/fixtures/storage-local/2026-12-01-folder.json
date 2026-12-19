@@ -1,0 +1,7 @@
+{
+  "gonnakeepthis:folder": { "enabled": true, "folder": "Memes/kept", "deleteOnUnkeep": false },
+  "gonnakeepthis:folder-files": {
+    "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b": { "name": "Memes/kept/reactiongifs - when the build passes - b1442e85.gif", "downloadId": 12, "at": "2026-12-01T21:00:00.000Z" },
+    "c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77": { "name": "Memes/kept/nope - c414cd0e.png", "at": "2026-12-01T21:00:01.000Z", "failedAt": "2026-12-01T21:00:01.000Z", "error": "FILE_FAILED" }
+  }
+}

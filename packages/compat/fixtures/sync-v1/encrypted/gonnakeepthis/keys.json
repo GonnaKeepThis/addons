@@ -1,0 +1,1 @@
+{"format":"gonnakeepthis-keys","version":1,"kdf":{"name":"PBKDF2-SHA256","iterations":600000,"salt":"ljTvjayZgiEHuDI7tA2XfA=="},"wrapped":{"iv":"X470aW2bcxxS5opw","key":"qCKkvWVceSzBE7m24RZhwk9/buXjsjPylvfFYIRtV+Q//j7Do5EHkKMRZiT1iuak"}}

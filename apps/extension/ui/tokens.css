@@ -1,0 +1,218 @@
+/*
+ * GonnaKeepThis design tokens: two looks on one set of components.
+ *
+ *   Day   = "The Archive": a deadpan museum. Index-card paper, warm ink,
+ *           1px rules, a red rubber stamp, a curator's blue ink for AI.
+ *   Night = "Xerox": a black photocopied zine. Off-white ink, 2px rules,
+ *           one fluorescent pink, yellow only for "needs you".
+ *
+ * The theme sits on the root element (pages) or the shadow host (overlays on
+ * other sites) as data-theme="day|night"; ui/look/look.ts sets it from the
+ * Look setting (Day / Night / System). Without the attribute, Day applies:
+ * keep that in step with DEFAULT_LOOK (tokens.test.ts checks).
+ *
+ * Pictures always keep their real colours: no token here may tint, filter or
+ * blend a user's picture.
+ *
+ * Shared by the extension pages (imported through base.css) and the overlays
+ * on other sites (inlined into their shadow roots, hence :host).
+ */
+
+/* ---- shared by both looks --------------------------------------------- */
+:root,
+:host {
+  /* Shape: square corners everywhere. Kept as tokens so a softer look is one line. */
+  --gk-r-sm: 0px;
+  --gk-r: 0px;
+  --gk-r-lg: 0px;
+  /* Buttons, chips, toasts, pills (was 999px in the sticker shop). */
+  --gk-r-pill: 0px;
+  /* Status dots: square marks, not circles. */
+  --gk-r-dot: 0px;
+  /* The sticker shop's hard offset shadows are retired. */
+  --gk-hard: none;
+  --gk-hard-lg: none;
+
+  /* The type floor, both looks: nothing that is a sentence below 15px, no fact below 12px, navigation 14px. */
+  --gk-size-prose: 15px;
+  --gk-size-facts: 12px;
+  --gk-size-nav: 14px;
+
+  /* Motion: 120 ms, opacity and transform only. */
+  --gk-pop: cubic-bezier(0.2, 0, 0, 1);
+  --gk-out: cubic-bezier(0.2, 0, 0, 1);
+  --gk-fast: 120ms;
+  --gk-med: 120ms;
+  /* Drawn over a picture: the same in both looks, readable on any picture. */
+  --gk-over: #ffffff;
+  --gk-over-edge: #000000;
+  --gk-scrim: rgb(0 0 0 / 0.55);
+}
+
+/* ---- Night: Xerox, turned down ----------------------------------------- */
+/*
+ * A soft black, grey hairlines, mixed-case titles, nothing tilted. The pink
+ * marks only the selected or active thing (a selected tile, the active
+ * segment, an ON switch, a screen's main action); yellow only "needs you".
+ */
+:root[data-theme="night"],
+:host([data-theme="night"]) {
+  /* Surfaces and text */
+  --gk-paper: #131313;
+  --gk-paper-2: #222221;
+  --gk-panel: #1c1c1c;
+  --gk-ink: #ededea;
+  --gk-ink-2: #c4c4bf;
+  /* Dim: facts only (labels, counts, dates). */
+  --gk-ink-3: #9a9a95;
+  /* Explaining sentences (status lines, hints, what leaves this device): full ink at night, so they read at a glance. */
+  --gk-say: var(--gk-ink);
+  /* Hairlines and rules: 1px grey everywhere. Controls keep an ink edge so they still read as controls. */
+  --gk-line: #4a4a47;
+  --gk-edge: #4a4a47;
+  --gk-control-edge: #ededea;
+  --gk-shadow-c: #000000;
+  /* The ground: flat, soft black. Pictures are the only loud thing. */
+  --gk-ground: #131313;
+  --gk-ground-image: none;
+  --gk-ground-size: auto;
+
+  /* Roles */
+  /* Selected, active, ON, the main action: the one pink, nowhere else. */
+  --gk-act: #ff5c9e;
+  --gk-on-act: #131313;
+  --gk-sel: #ff5c9e;
+  /* The KEPT stamp: ink with an ink edge, Day's wording. */
+  --gk-mark: #ededea;
+  --gk-on-mark: #131313;
+  /* AI speaks in ink, marked with ✦. */
+  --gk-ai: #ededea;
+  --gk-ai-mark: "✦ ";
+  /* Needs you: yellow, the only second colour. Nothing else is yellow. */
+  --gk-warn: #ffe600;
+  --gk-on-warn: #131313;
+  --gk-warn-fill: #2a2700;
+  /* All in order / on: ink, not green. */
+  --gk-ok: #ededea;
+
+  /* Rules and flourishes */
+  --gk-bw: 1px;
+  --gk-rule: 1px;
+  /* Nothing tilts at night; the selection is an offset shadow only. The stamp keeps its angle. */
+  --gk-tilt: 0deg;
+  --gk-lift-tilt: 0deg;
+  --gk-stamp-tilt: -2deg;
+  --gk-title-case: none;
+  --gk-title-weight: 800;
+  --gk-title-spacing: -0.01em;
+  --gk-title-style: normal;
+
+  /* Type: title, prose (sentences), facts (labels, status, counts, keys, tags).
+     Facts are one token: swap Space Mono for "GK Plex Mono" here to try it. */
+  --gk-font-title: "GK Archivo", "Arial Black", Impact, system-ui, sans-serif;
+  --gk-font-prose: "GK Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gk-font-facts: "GK Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gk-soft: 0 0 0 1px #000, 0 18px 40px -10px rgb(0 0 0 / 0.85);
+  /* Focus: a 2px ring in the accent, clear of the element. A search field shows focus with its ink edge only. */
+  --gk-focus: 0 0 0 2px var(--gk-paper), 0 0 0 4px var(--gk-act);
+  --gk-focus-field: 0 0 0 1px var(--gk-control-edge);
+
+  /* The older names, at night: "on/ok" is ink, the old sun means "needs you", the soft pink box is a needs-you box. */
+  --gk-lime: var(--gk-ok);
+  --gk-sun: var(--gk-warn);
+  --gk-pink-soft: var(--gk-warn-fill);
+
+  color-scheme: dark;
+}
+
+/* ---- Day: The Archive (the default) ----------------------------------- */
+:root,
+:host,
+:root[data-theme="day"],
+:host([data-theme="day"]) {
+  --gk-paper: #f4efe1;
+  --gk-paper-2: #e9e1cb;
+  --gk-panel: #fffdf6;
+  --gk-ink: #22201b;
+  --gk-ink-2: #4f493a;
+  --gk-ink-3: #6b6450;
+  --gk-say: var(--gk-ink-2);
+  --gk-line: #cfc6ad;
+  --gk-edge: #22201b;
+  --gk-control-edge: var(--gk-edge);
+  --gk-shadow-c: #22201b;
+  /* Plain paper. Rules only as real dividers and on card edges. */
+  --gk-ground: #f4efe1;
+  --gk-ground-image: none;
+  --gk-ground-size: auto;
+
+  /* On, selected, the main action: a solid ink block. */
+  --gk-act: #22201b;
+  --gk-on-act: #f4efe1;
+  --gk-sel: #22201b;
+  /* The red rubber stamp, once per screen at most. */
+  --gk-mark: #b3261e;
+  --gk-on-mark: #fffdf6;
+  /* AI: blue fountain-pen ink, italic, like a curator's note. */
+  --gk-ai: #2b3a8c;
+  --gk-ai-mark: "";
+  /* Needs you: a dark ochre rule and title, its own colour (stamp red is for the stamp only). */
+  --gk-warn: #8a5a00;
+  --gk-on-warn: #fffdf6;
+  /* A pale ochre ground, where a needs-you box wants one. */
+  --gk-warn-fill: #f3e2b8;
+  --gk-ok: #22201b;
+
+  --gk-bw: 1px;
+  --gk-rule: 1px;
+  --gk-tilt: 0deg;
+  --gk-lift-tilt: -1.5deg;
+  --gk-stamp-tilt: -5deg;
+  --gk-title-case: none;
+  --gk-title-weight: 600;
+  --gk-title-spacing: -0.01em;
+  --gk-title-style: normal;
+
+  --gk-font-title: "GK Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+  --gk-font-prose: "GK Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+  --gk-font-facts: "GK Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --gk-soft: 0 14px 34px -14px rgb(34 32 27 / 0.45);
+  --gk-focus: 0 0 0 2px var(--gk-paper), 0 0 0 4px var(--gk-act);
+  --gk-focus-field: var(--gk-focus);
+
+  /* The older names, by day: everything that was a colour is ink. */
+  --gk-lime: var(--gk-ok);
+  --gk-sun: var(--gk-sel);
+  --gk-pink-soft: color-mix(in srgb, var(--gk-act) 14%, var(--gk-panel));
+
+  color-scheme: light;
+}
+
+/* ---- the older names, mapped onto the roles ---------------------------- */
+/*
+ * Pages written for the sticker shop name colours (pink, sun, lime...). They
+ * now resolve to a role, so nothing is left in the old palette. New code uses
+ * the role names above; a later sweep (L5) retires these.
+ */
+:root,
+:host {
+  --gk-pink: var(--gk-act);
+  --gk-on-accent: var(--gk-on-act);
+  --gk-sky: var(--gk-act);
+  --gk-grape: var(--gk-ai);
+  /* Removing, stopping, leaving: plain ink. Yellow (and red by day) means "needs you" only. */
+  --gk-danger: var(--gk-ink);
+  --gk-font-display: var(--gk-font-title);
+  --gk-font-body: var(--gk-font-prose);
+  --gk-font-mono: var(--gk-font-facts);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :host {
+    --gk-tilt: 0deg;
+    --gk-lift-tilt: 0deg;
+  }
+}

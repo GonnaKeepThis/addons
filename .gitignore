@@ -1,0 +1,13 @@
+node_modules
+dist
+.output
+.wxt
+*.tsbuildinfo
+.DS_Store
+.gonnakeepthis-profile
+tools/live/_*
+.vitest
+tools/e2e/out/
+tools/live/out/
+/packages/compat/.eras
+tools/perf/out/

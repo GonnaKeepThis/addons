@@ -1,0 +1,16 @@
+{
+  "gonnakeepthis:remote-storage": {
+    "enabled": true,
+    "preset": "b2",
+    "endpoint": "https://s3.eu-central-003.backblazeb2.com",
+    "region": "eu-central-003",
+    "bucket": "memes",
+    "prefix": "gonnakeepthis/",
+    "pathStyle": true,
+    "accessKeyId": "AKIDFIXTURE",
+    "secretAccessKey": "secret-fixture",
+    "autoSyncMinutes": 0,
+    "encrypt": true,
+    "masterKey": "bWFzdGVyLWtleS1maXh0dXJlLW1hc3Rlci1rZXktZml4"
+  }
+}

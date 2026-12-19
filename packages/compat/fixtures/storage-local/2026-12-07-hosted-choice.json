@@ -1,0 +1,15 @@
+{
+  "aiSettings": {
+    "provider": "hosted",
+    "anthropic": { "model": "claude-haiku-4-5", "apiKey": "" },
+    "openaiCompatible": { "preset": "openrouter", "baseUrl": "https://openrouter.ai/api/v1", "model": "google/gemini-2.5-flash", "jsonMode": "schema", "apiKey": "" },
+    "gemini": { "model": "gemini-flash-latest" },
+    "autoEnrich": true,
+    "reads": ["reddit"],
+    "keys": { "anthropic": "", "openai": "", "gemini": "AQ.gemini-fixture", "fal": "" },
+    "pictures": { "prefer": "hosted" }
+  },
+  "aiEditSettings": { "gemini": { "apiKey": "AQ.gemini-fixture" }, "fal": { "apiKey": "" }, "prefer": "hosted" },
+  "gonnakeepthis:hosted-ai": { "tagging": true, "pictures": true, "stopped": false },
+  "gonnakeepthis:hosted-ai-here": { "seen": true }
+}

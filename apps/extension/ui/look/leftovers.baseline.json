@@ -1,0 +1,10 @@
+{
+  "entrypoints/background.ts": 2,
+  "entrypoints/library/style.css": 24,
+  "entrypoints/maker/Editor.tsx": 1,
+  "entrypoints/options/SampleEdit.tsx": 7,
+  "entrypoints/options/style.css": 9,
+  "lib/picker/overlay.ts": 9,
+  "ui/finder.css": 11,
+  "ui/recently-removed.css": 1
+}

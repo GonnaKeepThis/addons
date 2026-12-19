@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "fx-reddit-gif",
+  "contentHash": "b1442e85b03bdcaf66dc58c7abb98745dd2687d86350be9a298a1d9382ac849b",
+  "perceptualHash": "f0e1d2c3b4a59687",
+  "createdAt": "2026-11-27T10:00:00.000Z",
+  "updatedAt": "2026-11-28T09:15:00.000Z",
+  "media": {
+    "mimeType": "image/gif",
+    "byteSize": 43,
+    "width": 1,
+    "height": 1,
+    "durationMs": 1200,
+    "animated": true
+  },
+  "source": {
+    "site": "reddit",
+    "permalink": "https://www.reddit.com/r/reactiongifs/comments/abc123/when_the_build_passes/kx1/",
+    "originalMediaUrl": "https://i.redd.it/abc123.gif",
+    "author": "someone",
+    "community": "reactiongifs",
+    "nsfw": false
+  },
+  "context": {
+    "postTitle": "When the build passes on the first try",
+    "parentText": "Did you test it?",
+    "replies": [
+      "lmao",
+      "this is the one"
+    ],
+    "score": 1234
+  },
+  "user": {
+    "tags": [
+      "yes",
+      "build"
+    ],
+    "favourite": true,
+    "notes": "the good one"
+  },
+  "ai": {
+    "intents": [
+      "approval",
+      "smug"
+    ],
+    "tags": [
+      "nodding",
+      "satisfied"
+    ],
+    "description": "A man nodding slowly with a satisfied look.",
+    "imageText": "",
+    "meme": {
+      "name": "Satisfied nod",
+      "confidence": 0.8,
+      "referenceUrl": "https://knowyourmeme.com/memes/satisfied-nod"
+    },
+    "provider": "anthropic",
+    "model": "claude-haiku",
+    "promptVersion": "3",
+    "enrichedAt": "2026-11-27T12:30:00.000Z"
+  },
+  "usage": {
+    "count": 3,
+    "lastUsedAt": "2026-11-28T09:15:00.000Z"
+  }
+}

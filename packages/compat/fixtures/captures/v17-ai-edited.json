@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 17,
+  "id": "fx-ai-edited",
+  "contentHash": "693d949d8c3fdc7fd4ace7c340b5f177a9f0c5be7bafee8bc93a7d88b7523d75",
+  "createdAt": "2026-11-28T09:15:00.000Z",
+  "updatedAt": "2026-11-28T09:15:00.000Z",
+  "media": {
+    "mimeType": "image/gif",
+    "byteSize": 43,
+    "width": 1,
+    "height": 1,
+    "animated": false,
+    "stored": "file"
+  },
+  "source": {
+    "site": "reddit",
+    "permalink": "https://www.reddit.com/r/reactiongifs/comments/abc123/when_the_build_passes/kx1/",
+    "originalMediaUrl": "https://i.redd.it/abc123.gif",
+    "author": "someone",
+    "community": "reactiongifs",
+    "nsfw": false
+  },
+  "context": {
+    "replies": []
+  },
+  "sightings": [],
+  "user": {
+    "tags": [
+      "edited"
+    ],
+    "favourite": false
+  },
+  "usage": {
+    "count": 0,
+    "recent": []
+  },
+  "edited": {
+    "fromIds": [
+      "fx-reddit-gif",
+      "fx-import"
+    ],
+    "names": [
+      "boss",
+      ""
+    ],
+    "mode": "together",
+    "marks": [
+      {
+        "input": 0,
+        "letter": "A",
+        "x": 0.1,
+        "y": 0.2,
+        "w": 0.3,
+        "h": 0.4
+      }
+    ],
+    "action": "change-caption",
+    "fields": {
+      "caption": "new words"
+    },
+    "template": "Put @1 into @2 with {{caption}}",
+    "prompt": "Put picture 1 into picture 2 with new words",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash-image",
+    "params": {
+      "aspectRatio": "1:1",
+      "seed": 7,
+      "fast": true
+    },
+    "costUsd": 0.039,
+    "editedAt": "2026-11-28T09:15:00.000Z"
+  },
+  "clock": {
+    "edited": "2026-11-28T09:15:00.000Z"
+  }
+}

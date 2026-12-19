@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Floors for security advisories in dev tools (web-ext's linter); none of these ship in the add-on.
+overrides:
+  cross-spawn@<7.1.1: ^7.1.1
